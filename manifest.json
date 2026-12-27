@@ -1,6 +1,6 @@
 {
-  "name": "Fiq-FinTrack - Tracker Keuangan",
-  "short_name": "Fiq-FinTrack",
+  "name": "FinTrack - Tracker Keuangan",
+  "short_name": "FinTrack",
   "description": "Kelola Saldo, Multi-Dompet & Pantau Arus Kas",
   "start_url": "./index.html",
   "display": "standalone",

@@ -6,7 +6,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Fiq-FinTrack Pro - Manajer Keuangan Terpadu</title>
+  <title>FinTrack Pro - Manajer Keuangan Terpadu</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#4f46e5">
   <meta name="mobile-web-app-capable" content="yes">
@@ -95,6 +95,110 @@
     .animate-sheet-up {
       animation: sheetSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+
+    /* ---------- OFFLINE FONT CHOICES ---------- */
+    html.font-sans body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+    html.font-serif body { font-family: Georgia, 'Times New Roman', serif; }
+    html.font-slab body { font-family: 'Roboto Slab', Rockwell, 'Courier New', Georgia, serif; }
+    html.font-mono body { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+
+    /* ---------- THEME: AMOLED (Pure Black) ---------- */
+    html.dark.theme-amoled,
+    html.dark.theme-amoled body {
+      background-color: #000000 !important;
+      color: #f4f4f5 !important;
+    }
+    html.dark.theme-amoled header,
+    html.dark.theme-amoled nav,
+    html.dark.theme-amoled .bg-white,
+    html.dark.theme-amoled .dark\:bg-slate-900,
+    html.dark.theme-amoled .dark\:bg-slate-900\/95,
+    html.dark.theme-amoled .dark\:bg-slate-950 {
+      background-color: #0a0a0a !important;
+    }
+    html.dark.theme-amoled .dark\:bg-slate-800,
+    html.dark.theme-amoled .dark\:bg-slate-800\/90,
+    html.dark.theme-amoled .dark\:bg-slate-800\/80,
+    html.dark.theme-amoled .dark\:bg-slate-800\/70 {
+      background-color: #161618 !important;
+    }
+    html.dark.theme-amoled .dark\:border-slate-800,
+    html.dark.theme-amoled .dark\:border-slate-800\/90,
+    html.dark.theme-amoled .dark\:border-slate-800\/80,
+    html.dark.theme-amoled .dark\:border-slate-700,
+    html.dark.theme-amoled .dark\:border-slate-700\/80 {
+      border-color: #202024 !important;
+    }
+
+    /* ---------- THEME: SEPIA (Warm Paper) ---------- */
+    html.theme-sepia,
+    html.theme-sepia body {
+      background-color: #f4ecd8 !important;
+      color: #3b2f21 !important;
+    }
+    html.theme-sepia header,
+    html.theme-sepia nav,
+    html.theme-sepia .bg-white,
+    html.theme-sepia .bg-white\/95 {
+      background-color: #fbf6ea !important;
+      border-color: #dfd2b5 !important;
+    }
+    html.theme-sepia .bg-slate-50,
+    html.theme-sepia .bg-slate-50\/80,
+    html.theme-sepia .bg-slate-50\/70,
+    html.theme-sepia .bg-slate-50\/95,
+    html.theme-sepia .bg-slate-100,
+    html.theme-sepia .bg-slate-100\/80,
+    html.theme-sepia .bg-slate-100\/90,
+    html.theme-sepia .bg-slate-200\/80 {
+      background-color: #efe5cf !important;
+      border-color: #d9cbb0 !important;
+    }
+    html.theme-sepia .border-slate-100,
+    html.theme-sepia .border-slate-200,
+    html.theme-sepia .border-slate-200\/90,
+    html.theme-sepia .border-slate-200\/80,
+    html.theme-sepia .border-slate-200\/70 {
+      border-color: #dfd2b5 !important;
+    }
+    html.theme-sepia .text-slate-900,
+    html.theme-sepia .text-slate-800,
+    html.theme-sepia .text-slate-700 {
+      color: #3b2f21 !important;
+    }
+    html.theme-sepia .text-slate-600,
+    html.theme-sepia .text-slate-500 {
+      color: #6b5740 !important;
+    }
+    html.theme-sepia .text-slate-400 {
+      color: #8a765d !important;
+    }
+    html.theme-sepia .tab-active,
+    html.theme-sepia .mnav-active {
+      color: #8c4a1c !important;
+    }
+    html.theme-sepia .tab-active,
+    html.theme-sepia .mnav-active .mnav-pill {
+      background-color: rgba(140, 74, 28, 0.14) !important;
+      border-color: rgba(140, 74, 28, 0.3) !important;
+    }
+
+    /* Active option card in Display Settings */
+    .ds-opt-active {
+      border-color: #4f46e5 !important;
+      background-color: rgba(79, 70, 229, 0.08) !important;
+      color: #4f46e5 !important;
+    }
+    .dark .ds-opt-active {
+      border-color: #818cf8 !important;
+      background-color: rgba(129, 140, 248, 0.16) !important;
+      color: #a5b4fc !important;
+    }
+    html.theme-sepia .ds-opt-active {
+      border-color: #8c4a1c !important;
+      background-color: rgba(140, 74, 28, 0.14) !important;
+      color: #6f3812 !important;
+    }
   </style>
 </head>
 <body class="bg-slate-100/80 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen relative pb-24 md:pb-16 transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
@@ -108,7 +212,7 @@
         </svg>
       </div>
       <div>
-        <h2 class="text-xl font-bold text-white tracking-tight">Fiq-FinTrack Terkunci</h2>
+        <h2 class="text-xl font-bold text-white tracking-tight">FinTrack Terkunci</h2>
         <p class="text-xs text-slate-400 mt-1">Masukkan 4 digit PIN keamanan Anda</p>
       </div>
 
@@ -153,7 +257,7 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 class="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight truncate">Fiq-FinTrack</h1>
+            <h1 class="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight truncate">FinTrack</h1>
             <span class="text-[9px] font-bold bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 px-1.5 py-0.5 rounded-md border border-indigo-200/70 dark:border-indigo-800/70 shrink-0">Pro</span>
           </div>
           <p id="mobile-header-subtitle" class="text-[10px] font-medium text-slate-400 dark:text-slate-500 truncate">Beranda Keuangan</p>
@@ -170,10 +274,12 @@
           <span id="cloud-auth-label" class="max-w-[78px] sm:max-w-[110px] truncate text-[11px] font-bold">Cloud</span>
         </button>
 
-        <!-- Toggle Tema (SVG) -->
-        <button onclick="toggleTheme()" class="h-[34px] w-[34px] rounded-xl bg-slate-100/90 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80 hover:bg-slate-200/70 dark:hover:bg-slate-700 flex items-center justify-center transition-colors active:scale-95" title="Ganti Mode Gelap / Terang" aria-label="Ganti Tema">
-          <svg class="hidden dark:block w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-          <svg class="block dark:hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        <!-- Tombol Pengaturan Tampilan (Ikon Gerigi) -->
+        <button onclick="openDisplaySettingsModal()" class="h-[34px] w-[34px] rounded-xl bg-slate-100/90 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80 hover:bg-slate-200/70 dark:hover:bg-slate-700 flex items-center justify-center transition-colors active:scale-95" title="Pengaturan Tampilan" aria-label="Pengaturan Tampilan">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
         </button>
 
         <!-- Tombol Menu Drawer Utilitas (Termasuk Panduan di Bawah) -->
@@ -218,7 +324,7 @@
         <button onclick="closeAppMenu(); openManageCustomModal();" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 text-left transition-colors active:scale-[0.99]">
           <div class="flex items-center gap-3">
             <span class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
             </span>
             <div>
               <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Kelola Dompet & Kategori</p>
@@ -412,11 +518,11 @@
       <!-- Segmented Switcher Android: Riwayat Mutasi vs Analitik Visual -->
       <div class="bg-slate-200/80 dark:bg-slate-900 p-1 rounded-2xl border border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-1">
         <button id="home-seg-history" onclick="switchHomeSubView('history')" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xs transition-colors flex items-center justify-center gap-1.5">
-          <span>📋</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
           <span>Riwayat Mutasi</span>
         </button>
         <button id="home-seg-analytics" onclick="switchHomeSubView('analytics')" class="py-2 px-3 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors flex items-center justify-center gap-1.5">
-          <span>📊</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
           <span>Analitik & Grafik</span>
         </button>
       </div>
@@ -429,8 +535,10 @@
           <div class="p-3.5 sm:p-4 border-b border-slate-100 dark:border-slate-800 space-y-2.5">
             <!-- Input Live Search -->
             <div class="relative">
-              <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 text-xs">🔍</span>
-              <input type="text" id="input-search-tx" oninput="handleSearch(this.value)" placeholder="Cari transaksi, kategori, atau dompet..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+              <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+              </span>
+              <input type="text" id="input-search-tx" oninput="handleSearch(this.value)" placeholder="Cari transaksi, kategori, atau dompet..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
             </div>
 
             <!-- Filter Chips Tipe Transaksi -->
@@ -495,10 +603,21 @@
             <span class="text-[10px] font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded-md border border-rose-200 dark:border-rose-900">Kategori</span>
           </div>
 
-          <div id="expense-chart-wrapper">
-            <!-- Rincian Progress Bar per Kategori -->
-            <div id="expense-category-bars" class="space-y-3">
+          <div id="expense-chart-wrapper" class="space-y-3.5">
+            <!-- Satu Bar Horizontal Multi-Warna -->
+            <div id="expense-single-bar" class="w-full h-4 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden flex gap-0.5">
+              <!-- Segmen warna per kategori diisi via JS -->
+            </div>
+
+            <!-- Rincian Nominal 1 Kolom di Bawah Bar -->
+            <div id="expense-category-bars" class="divide-y divide-slate-100 dark:divide-slate-800/80">
               <!-- Diisi via JS -->
+            </div>
+
+            <!-- Total Pengeluaran -->
+            <div class="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-500 dark:text-slate-400">Total Pengeluaran</span>
+              <span id="expense-total-text" class="font-extrabold text-slate-900 dark:text-white tabular-nums">Rp 0</span>
             </div>
           </div>
 
@@ -584,11 +703,11 @@
       <!-- Segmented Sub-Tab: Hutang & Piutang vs Target Tabungan -->
       <div class="bg-slate-200/80 dark:bg-slate-900 p-1 rounded-2xl border border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-1">
         <button id="lainnya-seg-hutang" onclick="switchLainnyaSubView('hutang')" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xs transition-colors flex items-center justify-center gap-1.5">
-          <span>🤝</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
           <span>Hutang & Piutang</span>
         </button>
         <button id="lainnya-seg-tabungan" onclick="switchLainnyaSubView('tabungan')" class="py-2 px-3 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors flex items-center justify-center gap-1.5">
-          <span>🎯</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
           <span>Target Tabungan</span>
         </button>
       </div>
@@ -1076,7 +1195,7 @@
           <span class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-base">📖</span>
           <div>
             <h3 class="text-base font-bold text-slate-900 dark:text-white">Panduan Singkat Penggunaan</h3>
-            <p class="text-[11px] text-slate-400">Fiq-FinTrack Pro Mobile Guide</p>
+            <p class="text-[11px] text-slate-400">FinTrack Pro Mobile Guide</p>
           </div>
         </div>
         <button onclick="closeGuideModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center text-sm font-bold shadow-xs transition-colors shrink-0">&times;</button>
@@ -1125,6 +1244,90 @@
       </div>
 
       <button onclick="closeGuideModal()" class="w-full py-3 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">Mengerti</button>
+    </div>
+  </div>
+
+  <!-- 10. Modal Pengaturan Tampilan (Bottom Sheet) -->
+  <div id="modal-display-settings" onclick="if(event.target===this) closeDisplaySettingsModal()" class="fixed inset-0 z-50 bg-slate-900/60 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border-t sm:border border-slate-200 dark:border-slate-800 space-y-5 max-h-[90vh] overflow-y-auto safe-bottom animate-sheet-up">
+      <div class="w-10 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto -mt-1 mb-1 sm:hidden"></div>
+
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+        <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Pengaturan Tampilan</h3>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="DisplaySettings.reset()" class="h-8 px-3 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1 transition-colors active:scale-95">
+            <span>↻</span>
+            <span>Reset UI</span>
+          </button>
+          <button type="button" onclick="closeDisplaySettingsModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center text-sm font-bold shadow-xs transition-colors shrink-0">&times;</button>
+        </div>
+      </div>
+
+      <!-- 1. Tema Tampilan (Grid 2x2) -->
+      <div class="space-y-2">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Tema Tampilan</span>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-ds-theme="light" onclick="DisplaySettings.setTheme('light')" class="ds-theme-btn px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2.5 transition-colors active:scale-[0.98]">
+            <span class="w-3.5 h-3.5 rounded-full bg-white border border-slate-300 shrink-0"></span>
+            <span>Terang</span>
+          </button>
+          <button type="button" data-ds-theme="dark" onclick="DisplaySettings.setTheme('dark')" class="ds-theme-btn px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2.5 transition-colors active:scale-[0.98]">
+            <span class="w-3.5 h-3.5 rounded-full bg-slate-800 border border-slate-600 shrink-0"></span>
+            <span>Gelap</span>
+          </button>
+          <button type="button" data-ds-theme="amoled" onclick="DisplaySettings.setTheme('amoled')" class="ds-theme-btn px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2.5 transition-colors active:scale-[0.98]">
+            <span class="w-3.5 h-3.5 rounded-full bg-black border border-slate-500 shrink-0"></span>
+            <span>AMOLED</span>
+          </button>
+          <button type="button" data-ds-theme="sepia" onclick="DisplaySettings.setTheme('sepia')" class="ds-theme-btn px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2.5 transition-colors active:scale-[0.98]">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#e8dcc2] border border-[#b8a27b] shrink-0"></span>
+            <span>Sepia</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Pilihan Font / Teks (Offline, Grid 2x2) -->
+      <div class="space-y-2">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Pilihan Font (Offline)</span>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-ds-font="sans" onclick="DisplaySettings.setFont('sans')" style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif;" class="ds-font-btn px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs font-bold text-slate-700 dark:text-slate-200 text-left transition-colors active:scale-[0.98]">
+            Sans Modern
+          </button>
+          <button type="button" data-ds-font="serif" onclick="DisplaySettings.setFont('serif')" style="font-family: Georgia, 'Times New Roman', serif;" class="ds-font-btn px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs font-bold text-slate-700 dark:text-slate-200 text-left transition-colors active:scale-[0.98]">
+            Serif Elegan
+          </button>
+          <button type="button" data-ds-font="slab" onclick="DisplaySettings.setFont('slab')" style="font-family: 'Roboto Slab', Rockwell, Georgia, serif;" class="ds-font-btn px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs font-bold text-slate-700 dark:text-slate-200 text-left transition-colors active:scale-[0.98]">
+            Slab / Klasik
+          </button>
+          <button type="button" data-ds-font="mono" onclick="DisplaySettings.setFont('mono')" style="font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;" class="ds-font-btn px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs font-bold text-slate-700 dark:text-slate-200 text-left transition-colors active:scale-[0.98]">
+            Monospace
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. Ukuran Font (Stepper) -->
+      <div class="space-y-2">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Ukuran Font</span>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="DisplaySettings.stepFontSize(-5)" class="py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-extrabold text-slate-700 dark:text-slate-200 transition-colors active:scale-[0.97]">A−</button>
+          <div id="ds-font-size-label" class="py-2.5 rounded-xl border border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs font-extrabold text-slate-900 dark:text-white flex items-center justify-center tabular-nums">100%</div>
+          <button type="button" onclick="DisplaySettings.stepFontSize(5)" class="py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-extrabold text-slate-700 dark:text-slate-200 transition-colors active:scale-[0.97]">A+</button>
+        </div>
+      </div>
+
+      <!-- 4. Ukuran UI & Ikon (Stepper) -->
+      <div class="space-y-2">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Ukuran UI & Ikon</span>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="DisplaySettings.stepUiScale(-5)" class="py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-extrabold text-slate-700 dark:text-slate-200 transition-colors active:scale-[0.97]">− Kecil</button>
+          <div id="ds-ui-scale-label" class="py-2.5 rounded-xl border border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs font-extrabold text-slate-900 dark:text-white flex items-center justify-center tabular-nums">100%</div>
+          <button type="button" onclick="DisplaySettings.stepUiScale(5)" class="py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-extrabold text-slate-700 dark:text-slate-200 transition-colors active:scale-[0.97]">+ Besar</button>
+        </div>
+      </div>
+
+      <button type="button" onclick="closeDisplaySettingsModal()" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition-colors active:scale-[0.98]">
+        Selesai
+      </button>
     </div>
   </div>
 
@@ -5582,10 +5785,6 @@
       renderQuickPresets();
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      setTimeout(() => {
-        const amtInput = document.getElementById('input-amount');
-        if (amtInput) amtInput.focus();
-      }, 120);
     }
 
     function closeAddTxSheet() {
@@ -5749,20 +5948,144 @@
       window.scrollTo(0, 0);
     }
 
-    // ---------- THEME TOGGLE ----------
+    // ---------- PENGATURAN TAMPILAN (TEMA, FONT, UKURAN TEKS & UI) ----------
+    const DisplaySettings = {
+      STORAGE_KEY: 'fintrack_display_settings',
+      defaults: { theme: 'light', font: 'sans', fontScale: 100, uiScale: 100 },
+      state: { theme: 'light', font: 'sans', fontScale: 100, uiScale: 100 },
+
+      load() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(this.STORAGE_KEY) || 'null');
+          if (saved && typeof saved === 'object') {
+            this.state = {
+              theme: ['light', 'dark', 'amoled', 'sepia'].includes(saved.theme) ? saved.theme : 'light',
+              font: ['sans', 'serif', 'slab', 'mono'].includes(saved.font) ? saved.font : 'sans',
+              fontScale: Math.min(120, Math.max(85, Number(saved.fontScale) || 100)),
+              uiScale: Math.min(115, Math.max(90, Number(saved.uiScale) || 100))
+            };
+          } else {
+            const legacyTheme = localStorage.getItem('fintrack_theme');
+            if (legacyTheme === 'dark' || (!legacyTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+              this.state.theme = 'dark';
+            }
+          }
+        } catch (e) {}
+      },
+
+      save() {
+        try {
+          localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.state));
+          localStorage.setItem('fintrack_theme', (this.state.theme === 'dark' || this.state.theme === 'amoled') ? 'dark' : 'light');
+        } catch (e) {}
+      },
+
+      apply() {
+        const html = document.documentElement;
+        html.classList.remove('dark', 'theme-amoled', 'theme-sepia', 'font-sans', 'font-serif', 'font-slab', 'font-mono');
+
+        if (this.state.theme === 'dark') {
+          html.classList.add('dark');
+        } else if (this.state.theme === 'amoled') {
+          html.classList.add('dark', 'theme-amoled');
+        } else if (this.state.theme === 'sepia') {
+          html.classList.add('theme-sepia');
+        }
+
+        html.classList.add(`font-${this.state.font}`);
+        html.style.fontSize = `${this.state.fontScale}%`;
+
+        // Safe UI scale applied to main content, header, and nav (keeps fixed modals aligned)
+        const scaleVal = this.state.uiScale / 100;
+        const headerEl = document.querySelector('header');
+        const mainEl = document.querySelector('main');
+        const navEl = document.querySelector('nav[aria-label="Navigasi Utama Android"]');
+        [headerEl, mainEl, navEl].forEach(el => {
+          if (el) el.style.zoom = scaleVal === 1 ? '' : String(scaleVal);
+        });
+
+        // Update meta theme-color
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          const colorMap = { light: '#4f46e5', dark: '#0f172a', amoled: '#000000', sepia: '#f4ecd8' };
+          metaTheme.setAttribute('content', colorMap[this.state.theme] || '#4f46e5');
+        }
+
+        this.syncUI();
+      },
+
+      syncUI() {
+        document.querySelectorAll('.ds-theme-btn').forEach(btn => {
+          btn.classList.toggle('ds-opt-active', btn.getAttribute('data-ds-theme') === this.state.theme);
+        });
+        document.querySelectorAll('.ds-font-btn').forEach(btn => {
+          btn.classList.toggle('ds-opt-active', btn.getAttribute('data-ds-font') === this.state.font);
+        });
+        const fsLabel = document.getElementById('ds-font-size-label');
+        if (fsLabel) fsLabel.textContent = `${this.state.fontScale}%`;
+        const uiLabel = document.getElementById('ds-ui-scale-label');
+        if (uiLabel) uiLabel.textContent = `${this.state.uiScale}%`;
+      },
+
+      setTheme(theme) {
+        if (!['light', 'dark', 'amoled', 'sepia'].includes(theme)) return;
+        this.state.theme = theme;
+        this.save();
+        this.apply();
+      },
+
+      setFont(font) {
+        if (!['sans', 'serif', 'slab', 'mono'].includes(font)) return;
+        this.state.font = font;
+        this.save();
+        this.apply();
+      },
+
+      stepFontSize(delta) {
+        this.state.fontScale = Math.min(120, Math.max(85, this.state.fontScale + delta));
+        this.save();
+        this.apply();
+      },
+
+      stepUiScale(delta) {
+        this.state.uiScale = Math.min(115, Math.max(90, this.state.uiScale + delta));
+        this.save();
+        this.apply();
+      },
+
+      reset() {
+        this.state = { ...this.defaults };
+        this.save();
+        this.apply();
+        showToast('Pengaturan tampilan direset ke default.', 'info');
+      }
+    };
+
+    function openDisplaySettingsModal() {
+      DisplaySettings.syncUI();
+      const modal = document.getElementById('modal-display-settings');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeDisplaySettingsModal() {
+      const modal = document.getElementById('modal-display-settings');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
     function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('fintrack_theme', isDark ? 'dark' : 'light');
-      renderChart();
+      const isDarkNow = DisplaySettings.state.theme === 'dark' || DisplaySettings.state.theme === 'amoled';
+      DisplaySettings.setTheme(isDarkNow ? 'light' : 'dark');
     }
 
     function initTheme() {
-      const saved = localStorage.getItem('fintrack_theme');
-      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
+      DisplaySettings.load();
+      DisplaySettings.apply();
     }
 
     // ---------- PIN SECURITY SYSTEM ----------
@@ -7037,7 +7360,7 @@
       const periodStr = formatMonthYearLabel(currentPeriodFilter);
       const dateStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
 
-      let summaryText = `📊 *REKAP KEUANGAN FIQ-FINTRACK*
+      let summaryText = `📊 *REKAP KEUANGAN FINTRACK*
 ----------------------------------------
 🗓️ Periode: *${periodStr}*
 ⏰ Dibuat: ${dateStr}
@@ -7049,7 +7372,7 @@
 🔥 *Top Pengeluaran Terbesar:*
 ${topCats.length > 0 ? topCats.map((c, i) => `${i + 1}. ${c[0]}: ${formatIDR(c[1])}`).join('\n') : '- Belum ada pengeluaran'}
 ----------------------------------------
-_Dihitung otomatis via Fiq-FinTrack Pro_`;
+_Dihitung otomatis via FinTrack Pro_`;
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(summaryText).then(() => {
@@ -7435,7 +7758,9 @@ _Dihitung otomatis via Fiq-FinTrack Pro_`;
       const active = getTimeFilteredTransactions();
       const expenses = active.filter(t => !t.deletedAt && t.type === 'expense');
       const wrapperEl = document.getElementById('expense-chart-wrapper');
+      const singleBarEl = document.getElementById('expense-single-bar');
       const barsEl = document.getElementById('expense-category-bars');
+      const totalEl = document.getElementById('expense-total-text');
       const emptyState = document.getElementById('chart-empty-state');
       if (!wrapperEl || !emptyState) return;
 
@@ -7443,7 +7768,9 @@ _Dihitung otomatis via Fiq-FinTrack Pro_`;
         wrapperEl.classList.add('hidden');
         emptyState.classList.remove('hidden');
         emptyState.classList.add('flex');
+        if (singleBarEl) singleBarEl.innerHTML = '';
         if (barsEl) barsEl.innerHTML = '';
+        if (totalEl) totalEl.textContent = formatIDR(0);
         return;
       }
 
@@ -7462,28 +7789,35 @@ _Dihitung otomatis via Fiq-FinTrack Pro_`;
       const sortedEntries = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
       const palette = ['#6366f1', '#ec4899', '#f97316', '#0ea5e9', '#10b981', '#8b5cf6', '#eab308', '#14b8a6', '#ef4444'];
 
+      if (singleBarEl) {
+        singleBarEl.innerHTML = sortedEntries.map(([catName, catAmt], idx) => {
+          const pct = grandExpense > 0 ? (catAmt / grandExpense) * 100 : 0;
+          const colorHex = palette[idx % palette.length];
+          return `<div class="h-full first:rounded-l-full last:rounded-r-full transition-colors" style="width: ${pct}%; min-width: 4px; background-color: ${colorHex}" title="${catName}: ${formatIDR(catAmt)} (${pct.toFixed(1)}%)"></div>`;
+        }).join('');
+      }
+
       if (barsEl) {
         barsEl.innerHTML = sortedEntries.map(([catName, catAmt], idx) => {
           const pct = grandExpense > 0 ? (catAmt / grandExpense) * 100 : 0;
           const colorHex = palette[idx % palette.length];
           return `
-            <div class="space-y-1">
-              <div class="flex items-center justify-between gap-2 text-xs">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${colorHex}"></span>
-                  <span class="font-bold text-slate-700 dark:text-slate-200 truncate">${catName}</span>
-                </div>
-                <div class="flex items-center gap-2 shrink-0 tabular-nums">
-                  <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${formatIDR(catAmt)}</span>
-                  <span class="text-[11px] font-extrabold text-slate-900 dark:text-white min-w-[32px] text-right">${pct.toFixed(0)}%</span>
-                </div>
+            <div class="flex items-center justify-between gap-2 py-2 text-xs">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${colorHex}"></span>
+                <span class="font-bold text-slate-700 dark:text-slate-200 truncate">${catName}</span>
               </div>
-              <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                <div class="h-full rounded-full transition-colors duration-500" style="width: ${pct}%; background-color: ${colorHex}"></div>
+              <div class="flex items-center gap-2.5 shrink-0 tabular-nums">
+                <span class="text-[11px] font-bold text-slate-800 dark:text-slate-100">${formatIDR(catAmt)}</span>
+                <span class="text-[10px] font-extrabold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded-md min-w-[36px] text-center">${pct.toFixed(0)}%</span>
               </div>
             </div>
           `;
         }).join('');
+      }
+
+      if (totalEl) {
+        totalEl.textContent = formatIDR(grandExpense);
       }
     }
 
@@ -7657,7 +7991,7 @@ _Dihitung otomatis via Fiq-FinTrack Pro_`;
     // ---------- BACKUP & RESTORE JSON ----------
     function backupTransactionsJSON() {
       const payload = {
-        app: 'Fiq-FinTrack Pro',
+        app: 'FinTrack Pro',
         version: '3.2',
         schemaVersion: 2,
         deviceId: getDeviceId(),
