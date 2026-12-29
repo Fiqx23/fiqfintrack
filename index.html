@@ -102,6 +102,22 @@
     html.font-slab body { font-family: 'Roboto Slab', Rockwell, 'Courier New', Georgia, serif; }
     html.font-mono body { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; }
 
+    /* ---------- PRINT / PDF EXPORT (LAPORAN BULANAN) ---------- */
+    #print-report-root { display: none; }
+    @media print {
+      @page { margin: 12mm; size: A4; }
+      body > *:not(#print-report-root) { display: none !important; }
+      #print-report-root {
+        display: block !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .pdf-avoid-break { break-inside: avoid; page-break-inside: avoid; }
+    }
+
     /* ---------- THEME: AMOLED (Pure Black) ---------- */
     html.dark.theme-amoled,
     html.dark.theme-amoled body {
@@ -199,6 +215,144 @@
       background-color: rgba(140, 74, 28, 0.14) !important;
       color: #6f3812 !important;
     }
+
+    /* ---------- ACCENT COLOR PALETTES (OFFLINE CSS VARIABLES) ---------- */
+    :root {
+      --ft-a600: #4f46e5;
+      --ft-a-rgb: 79, 70, 229;
+    }
+    html[data-accent="blue"] {
+      --ft-a50: #eff6ff; --ft-a100: #dbeafe; --ft-a200: #bfdbfe; --ft-a300: #93c5fd;
+      --ft-a400: #60a5fa; --ft-a500: #3b82f6; --ft-a600: #2563eb; --ft-a700: #1d4ed8;
+      --ft-a800: #1e40af; --ft-a900: #1e3a8a; --ft-a950: #172554;
+      --ft-a-rgb: 37, 99, 235; --ft-a400-rgb: 96, 165, 250; --ft-a950-rgb: 23, 37, 84;
+    }
+    html[data-accent="emerald"] {
+      --ft-a50: #ecfdf5; --ft-a100: #d1fae5; --ft-a200: #a7f3d0; --ft-a300: #6ee7b7;
+      --ft-a400: #34d399; --ft-a500: #10b981; --ft-a600: #059669; --ft-a700: #047857;
+      --ft-a800: #065f46; --ft-a900: #064e3b; --ft-a950: #022c22;
+      --ft-a-rgb: 5, 150, 105; --ft-a400-rgb: 52, 211, 153; --ft-a950-rgb: 2, 44, 34;
+    }
+    html[data-accent="teal"] {
+      --ft-a50: #f0fdfa; --ft-a100: #ccfbf1; --ft-a200: #99f6e4; --ft-a300: #5eead4;
+      --ft-a400: #2dd4bf; --ft-a500: #14b8a6; --ft-a600: #0d9488; --ft-a700: #0f766e;
+      --ft-a800: #115e59; --ft-a900: #134e4a; --ft-a950: #042f2e;
+      --ft-a-rgb: 13, 148, 136; --ft-a400-rgb: 45, 212, 191; --ft-a950-rgb: 4, 47, 46;
+    }
+    html[data-accent="brown"] {
+      --ft-a50: #faf3ec; --ft-a100: #f2e1d0; --ft-a200: #e3c2a1; --ft-a300: #d9a066;
+      --ft-a400: #c88447; --ft-a500: #a8642c; --ft-a600: #8c4a1c; --ft-a700: #713b15;
+      --ft-a800: #592e11; --ft-a900: #42220d; --ft-a950: #2a1508;
+      --ft-a-rgb: 140, 74, 28; --ft-a400-rgb: 217, 160, 102; --ft-a950-rgb: 42, 21, 8;
+    }
+    html[data-accent="rose"] {
+      --ft-a50: #fff1f2; --ft-a100: #ffe4e6; --ft-a200: #fecdd3; --ft-a300: #fda4af;
+      --ft-a400: #fb7185; --ft-a500: #f43f5e; --ft-a600: #e11d48; --ft-a700: #be123c;
+      --ft-a800: #9f1239; --ft-a900: #881337; --ft-a950: #4c0519;
+      --ft-a-rgb: 225, 29, 72; --ft-a400-rgb: 251, 113, 133; --ft-a950-rgb: 76, 5, 25;
+    }
+
+    html[data-accent]:not([data-accent="indigo"]) .bg-indigo-600 { background-color: var(--ft-a600) !important; }
+    html[data-accent]:not([data-accent="indigo"]) .hover\:bg-indigo-700:hover { background-color: var(--ft-a700) !important; }
+    html[data-accent]:not([data-accent="indigo"]) .bg-indigo-50 { background-color: var(--ft-a50) !important; }
+    html[data-accent]:not([data-accent="indigo"]) .bg-indigo-50\/70 { background-color: rgba(var(--ft-a-rgb), 0.08) !important; }
+    html[data-accent]:not([data-accent="indigo"]) .bg-indigo-100,
+    html[data-accent]:not([data-accent="indigo"]) .hover\:bg-indigo-100:hover { background-color: var(--ft-a100) !important; }
+    html[data-accent]:not([data-accent="indigo"]) .hover\:bg-indigo-50:hover { background-color: var(--ft-a50) !important; }
+    html[data-accent]:not([data-accent="indigo"]) .bg-indigo-400 { background-color: var(--ft-a400) !important; }
+    html[data-accent]:not([data-accent="indigo"]) .bg-indigo-600\/30 { background-color: rgba(var(--ft-a-rgb), 0.3) !important; }
+    html[data-accent]:not([data-accent="indigo"]) .bg-indigo-600\/15 { background-color: rgba(var(--ft-a-rgb), 0.15) !important; }
+
+    html[data-accent]:not([data-accent="indigo"]) .text-indigo-400 { color: var(--ft-a400) !important; }
+    html[data-accent]:not([data-accent="indigo"]) .text-indigo-500 { color: var(--ft-a500) !important; }
+    html[data-accent]:not([data-accent="indigo"]) .text-indigo-600,
+    html[data-accent]:not([data-accent="indigo"]) .hover\:text-indigo-600:hover { color: var(--ft-a600) !important; }
+    html[data-accent]:not([data-accent="indigo"]) .text-indigo-700 { color: var(--ft-a700) !important; }
+
+    html[data-accent]:not([data-accent="indigo"]) .border-indigo-200\/70,
+    html[data-accent]:not([data-accent="indigo"]) .border-indigo-200\/80 { border-color: rgba(var(--ft-a-rgb), 0.25) !important; }
+    html[data-accent]:not([data-accent="indigo"]) .border-indigo-300\/70,
+    html[data-accent]:not([data-accent="indigo"]) .hover\:border-indigo-300:hover { border-color: var(--ft-a300) !important; }
+    html[data-accent]:not([data-accent="indigo"]) .border-indigo-400 { border-color: var(--ft-a400) !important; }
+    html[data-accent]:not([data-accent="indigo"]) .border-indigo-500\/40,
+    html[data-accent]:not([data-accent="indigo"]) .hover\:border-indigo-500:hover { border-color: var(--ft-a500) !important; }
+    html[data-accent]:not([data-accent="indigo"]) .border-indigo-600 { border-color: var(--ft-a600) !important; }
+
+    html[data-accent]:not([data-accent="indigo"]) .shadow-indigo-500\/25,
+    html[data-accent]:not([data-accent="indigo"]) .shadow-indigo-500\/20,
+    html[data-accent]:not([data-accent="indigo"]) .shadow-indigo-600\/35 {
+      --tw-shadow-color: rgba(var(--ft-a-rgb), 0.3) !important;
+      --tw-shadow: var(--tw-shadow-colored) !important;
+    }
+    html[data-accent]:not([data-accent="indigo"]) .ring-indigo-500\/15 { --tw-ring-color: rgba(var(--ft-a-rgb), 0.15) !important; }
+    html[data-accent]:not([data-accent="indigo"]) .focus\:ring-indigo-500\/20:focus { --tw-ring-color: rgba(var(--ft-a-rgb), 0.22) !important; }
+    html[data-accent]:not([data-accent="indigo"]) .focus\:ring-indigo-500\/30:focus { --tw-ring-color: rgba(var(--ft-a-rgb), 0.32) !important; }
+    html[data-accent]:not([data-accent="indigo"]) .selection\:bg-indigo-500 ::selection { background-color: var(--ft-a500) !important; }
+
+    html.dark[data-accent]:not([data-accent="indigo"]) .dark\:bg-indigo-500 { background-color: var(--ft-a500) !important; }
+    html.dark[data-accent]:not([data-accent="indigo"]) .dark\:bg-indigo-950 { background-color: var(--ft-a950) !important; }
+    html.dark[data-accent]:not([data-accent="indigo"]) .dark\:bg-indigo-950\/40 { background-color: rgba(var(--ft-a950-rgb), 0.45) !important; }
+    html.dark[data-accent]:not([data-accent="indigo"]) .dark\:bg-indigo-950\/60 { background-color: rgba(var(--ft-a950-rgb), 0.6) !important; }
+    html.dark[data-accent]:not([data-accent="indigo"]) .dark\:bg-indigo-950\/70 { background-color: rgba(var(--ft-a950-rgb), 0.7) !important; }
+    html.dark[data-accent]:not([data-accent="indigo"]) .dark\:bg-indigo-950\/80 { background-color: rgba(var(--ft-a950-rgb), 0.8) !important; }
+    html.dark[data-accent]:not([data-accent="indigo"]) .dark\:text-indigo-300 { color: var(--ft-a300) !important; }
+    html.dark[data-accent]:not([data-accent="indigo"]) .dark\:text-indigo-400,
+    html.dark[data-accent]:not([data-accent="indigo"]) .hover\:text-indigo-400:hover { color: var(--ft-a400) !important; }
+    html.dark[data-accent]:not([data-accent="indigo"]) .dark\:border-indigo-600 { border-color: var(--ft-a600) !important; }
+    html.dark[data-accent]:not([data-accent="indigo"]) .dark\:border-indigo-800,
+    html.dark[data-accent]:not([data-accent="indigo"]) .hover\:border-indigo-800:hover { border-color: var(--ft-a800) !important; }
+    html.dark[data-accent]:not([data-accent="indigo"]) .dark\:border-indigo-800\/70,
+    html.dark[data-accent]:not([data-accent="indigo"]) .dark\:border-indigo-800\/80 { border-color: rgba(var(--ft-a-rgb), 0.4) !important; }
+    html.dark[data-accent]:not([data-accent="indigo"]) .dark\:to-indigo-950 { --tw-gradient-to: var(--ft-a950) !important; }
+    html.dark[data-accent]:not([data-accent="indigo"]) .hover\:bg-indigo-950\/50:hover,
+    html.dark[data-accent]:not([data-accent="indigo"]) .hover\:bg-indigo-900\/60:hover { background-color: rgba(var(--ft-a950-rgb), 0.65) !important; }
+
+    html[data-accent]:not([data-accent="indigo"]) .tab-active,
+    html.theme-sepia[data-accent]:not([data-accent="indigo"]) .tab-active {
+      border-color: rgba(var(--ft-a-rgb), 0.28) !important;
+      color: var(--ft-a600) !important;
+      background-color: rgba(var(--ft-a-rgb), 0.1) !important;
+    }
+    html.dark[data-accent]:not([data-accent="indigo"]) .tab-active {
+      border-color: rgba(var(--ft-a400-rgb), 0.32) !important;
+      color: var(--ft-a400) !important;
+      background-color: rgba(var(--ft-a400-rgb), 0.14) !important;
+    }
+    html[data-accent]:not([data-accent="indigo"]) .mnav-active,
+    html.theme-sepia[data-accent]:not([data-accent="indigo"]) .mnav-active {
+      color: var(--ft-a600) !important;
+    }
+    html.dark[data-accent]:not([data-accent="indigo"]) .mnav-active {
+      color: var(--ft-a400) !important;
+    }
+    html[data-accent]:not([data-accent="indigo"]) .mnav-active .mnav-pill,
+    html.theme-sepia[data-accent]:not([data-accent="indigo"]) .mnav-active .mnav-pill {
+      background-color: rgba(var(--ft-a-rgb), 0.13) !important;
+    }
+    html.dark[data-accent]:not([data-accent="indigo"]) .mnav-active .mnav-pill {
+      background-color: rgba(var(--ft-a400-rgb), 0.18) !important;
+    }
+    html[data-accent]:not([data-accent="indigo"]) .ds-opt-active,
+    html.theme-sepia[data-accent]:not([data-accent="indigo"]) .ds-opt-active {
+      border-color: var(--ft-a600) !important;
+      background-color: rgba(var(--ft-a-rgb), 0.11) !important;
+      color: var(--ft-a700) !important;
+    }
+    html.dark[data-accent]:not([data-accent="indigo"]) .ds-opt-active {
+      border-color: var(--ft-a400) !important;
+      background-color: rgba(var(--ft-a400-rgb), 0.16) !important;
+      color: var(--ft-a300) !important;
+    }
+    .ds-accent-active {
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ft-swatch, #4f46e5);
+      border-color: var(--ft-swatch, #4f46e5) !important;
+    }
+    html.theme-sepia .ds-accent-active {
+      box-shadow: 0 0 0 2px #fbf6ea, 0 0 0 4px var(--ft-swatch, #8c4a1c);
+    }
+    .dark .ds-accent-active {
+      box-shadow: 0 0 0 2px #0f172a, 0 0 0 4px var(--ft-swatch, #818cf8);
+    }
   </style>
 </head>
 <body class="bg-slate-100/80 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen relative pb-24 md:pb-16 transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
@@ -255,12 +409,9 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
-            <h1 class="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight truncate">FinTrack</h1>
-            <span class="text-[9px] font-bold bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 px-1.5 py-0.5 rounded-md border border-indigo-200/70 dark:border-indigo-800/70 shrink-0">Pro</span>
-          </div>
-          <p id="mobile-header-subtitle" class="text-[10px] font-medium text-slate-400 dark:text-slate-500 truncate">Beranda Keuangan</p>
+        <div class="flex items-center gap-1.5 min-w-0">
+          <h1 class="text-base font-extrabold text-slate-900 dark:text-white tracking-tight truncate leading-none">FinTrack</h1>
+          <span class="text-[9px] font-bold bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 px-1.5 py-0.5 rounded-md border border-indigo-200/70 dark:border-indigo-800/70 shrink-0 leading-none">Pro</span>
         </div>
       </div>
 
@@ -304,7 +455,7 @@
           <h3 class="text-sm font-bold text-slate-900 dark:text-white">Menu & Utilitas</h3>
           <p class="text-[11px] text-slate-500 dark:text-slate-400">Kelola data, keamanan & panduan aplikasi</p>
         </div>
-        <button onclick="closeAppMenu()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center text-sm font-bold shadow-xs transition-colors shrink-0">✕</button>
+        <button onclick="closeAppMenu()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center leading-none shadow-xs transition-colors shrink-0"><svg class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <div class="space-y-1">
@@ -316,6 +467,19 @@
             <div>
               <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Salin Rekap WhatsApp</p>
               <p class="text-[11px] text-slate-400">Format laporan ringkas siap kirim</p>
+            </div>
+          </div>
+          <span class="text-slate-400 text-sm">›</span>
+        </button>
+
+        <button onclick="closeAppMenu(); openMonthlyPdfModal();" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-950/40 text-left transition-colors active:scale-[0.99]">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 11v6m0 0l-2-2m2 2l2-2"/></svg>
+            </span>
+            <div>
+              <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Ekspor Laporan PDF (Bulanan)</p>
+              <p class="text-[11px] text-slate-400">Pilih bulan & simpan laporan lengkap</p>
             </div>
           </div>
           <span class="text-slate-400 text-sm">›</span>
@@ -485,10 +649,10 @@
           </select>
         </div>
 
-        <!-- Nominal Utama -->
-        <div>
-          <p id="total-saldo" class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight tabular-nums">Rp 0</p>
-          <p id="saldo-status" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1">Belum ada transaksi</p>
+        <!-- Nominal Utama + Pill Status Sejajar -->
+        <div class="flex items-center flex-wrap gap-2 sm:gap-3">
+          <p id="total-saldo" class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight tabular-nums leading-none">Rp 0</p>
+          <span id="saldo-status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700 leading-none">Belum ada data</span>
         </div>
 
         <!-- Sub-Kartu Pemasukan & Pengeluaran Berdampingan -->
@@ -635,11 +799,14 @@
           </div>
         </div>
 
-        <!-- 4. Grafik Batang Tren 6 Bulan Terakhir (Pure HTML/CSS, Bebas CDN) -->
+        <!-- 4. Grafik Batang Tren 3 / 6 Bulan Terakhir (Pure HTML/CSS, Bebas CDN) -->
         <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs transition-colors">
-          <div class="flex items-center justify-between mb-3.5">
-            <h2 class="text-sm font-bold text-slate-900 dark:text-white">Tren Arus Kas 6 Bulan</h2>
-            <span class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded-md border border-indigo-200 dark:border-indigo-900">Bulanan</span>
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <h2 id="trend-chart-title" class="text-sm font-bold text-slate-900 dark:text-white">Tren Arus Kas 3 Bulan</h2>
+            <div class="inline-flex items-center p-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 shrink-0" role="group" aria-label="Rentang Tren">
+              <button type="button" id="trend-btn-3" onclick="setTrendRange(3)" class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs transition-colors">3 Bln</button>
+              <button type="button" id="trend-btn-6" onclick="setTrendRange(6)" class="px-2.5 py-1 rounded-md text-[10px] font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition-colors">6 Bln</button>
+            </div>
           </div>
           <div id="trend-bar-chart-container" class="space-y-3">
             <!-- Diisi via JS -->
@@ -659,18 +826,18 @@
           <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Akumulasi tunai, rekening bank & e-wallet</p>
         </div>
         <button onclick="openManageCustomModal()" class="px-3.5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-sm transition-colors active:scale-95 shrink-0">
-          + Dompet
+          Kelola Dompet
         </button>
       </div>
 
-      <!-- Bar Info & Kontrol Mode Urutkan Dompet -->
-      <div class="flex items-center justify-between px-1">
-        <p id="wallet-reorder-hint" class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+      <!-- Bar Info & Kontrol Mode Edit / Urutkan Dompet -->
+      <div class="flex items-center justify-between gap-2 px-1">
+        <p id="wallet-reorder-hint" class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 min-w-0">
           <svg class="w-3.5 h-3.5 text-indigo-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
-          <span>Tekan lama pada kartu dompet untuk mengubah urutan</span>
+          <span>Tekan lama kartu dompet untuk urutkan &amp; edit saldo</span>
         </p>
-        <button id="btn-done-reorder-wallets" onclick="toggleWalletReorderMode(false)" class="hidden px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-xs transition-colors active:scale-95">
-          Selesai Urutkan
+        <button id="btn-done-reorder-wallets" onclick="toggleWalletReorderMode(false)" class="hidden px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-xs transition-colors active:scale-95 shrink-0">
+          Selesai
         </button>
       </div>
 
@@ -690,6 +857,11 @@
         <button onclick="openSetBudgetModal()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-sm transition-colors active:scale-95 shrink-0">
           + Atur Batas
         </button>
+      </div>
+
+      <!-- Ringkasan Total Anggaran Bulan Ini -->
+      <div id="budget-summary-card">
+        <!-- Diisi via JS -->
       </div>
 
       <!-- Container Anggaran -->
@@ -714,53 +886,68 @@
 
       <!-- BAGIAN A: HUTANG & PIUTANG -->
       <div id="lainnya-view-hutang" class="space-y-4">
-        <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base font-extrabold text-slate-900 dark:text-white tracking-tight">Hutang & Piutang</h2>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400">Pinjaman & uang di orang lain</p>
-            </div>
-            <button onclick="openAddDebtModal()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-sm transition-colors active:scale-95 shrink-0">
-              + Catatan
-            </button>
+        <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white tracking-tight">Hutang & Piutang</h2>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Pinjaman & uang di orang lain</p>
           </div>
+          <button onclick="openAddDebtModal()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-sm transition-colors active:scale-95 shrink-0">
+            + Catatan
+          </button>
+        </div>
 
-          <!-- Kartu Ringkasan Hutang & Piutang -->
+        <!-- Kartu Ringkasan Hutang & Piutang + Posisi Bersih -->
+        <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950 border border-slate-200/90 dark:border-slate-800 shadow-sm dark:shadow-lg space-y-3 transition-colors">
           <div class="grid grid-cols-2 gap-2.5">
-            <div class="p-3.5 rounded-2xl border border-rose-200/80 dark:border-rose-900/60 bg-rose-50/50 dark:bg-rose-950/20">
+            <div class="p-3 rounded-2xl border border-rose-200/80 dark:border-rose-900/60 bg-rose-50/60 dark:bg-rose-950/25 min-w-0">
               <span class="text-[10px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 block">Total Hutang</span>
-              <p id="total-hutang-saya" class="text-base sm:text-xl font-extrabold text-rose-700 dark:text-rose-300 mt-1 tabular-nums truncate">Rp 0</p>
+              <p id="total-hutang-saya" class="text-sm sm:text-lg font-extrabold text-rose-700 dark:text-rose-300 mt-1 tabular-nums truncate">Rp 0</p>
             </div>
-            <div class="p-3.5 rounded-2xl border border-emerald-200/80 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/20">
+            <div class="p-3 rounded-2xl border border-emerald-200/80 dark:border-emerald-900/60 bg-emerald-50/60 dark:bg-emerald-950/25 min-w-0">
               <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block">Total Piutang</span>
-              <p id="total-piutang-saya" class="text-base sm:text-xl font-extrabold text-emerald-700 dark:text-emerald-300 mt-1 tabular-nums truncate">Rp 0</p>
+              <p id="total-piutang-saya" class="text-sm sm:text-lg font-extrabold text-emerald-700 dark:text-emerald-300 mt-1 tabular-nums truncate">Rp 0</p>
             </div>
           </div>
-
-          <!-- List Hutang Piutang -->
-          <div id="debt-list-container" class="space-y-2.5">
-            <!-- Diisi via JS -->
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-white/10 text-xs">
+            <span class="font-semibold text-slate-500 dark:text-slate-400">Posisi Bersih (Piutang − Hutang)</span>
+            <span id="debt-net-position" class="font-extrabold tabular-nums text-slate-800 dark:text-white">Rp 0</span>
           </div>
+        </div>
+
+        <!-- Filter Cepat Hutang & Piutang -->
+        <div class="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+          <button type="button" data-debt-filter="all" onclick="setDebtFilter('all')" class="debt-filter-btn px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-[11px] font-bold transition-colors whitespace-nowrap">Semua</button>
+          <button type="button" data-debt-filter="hutang" onclick="setDebtFilter('hutang')" class="debt-filter-btn px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-bold transition-colors whitespace-nowrap">Hutang</button>
+          <button type="button" data-debt-filter="piutang" onclick="setDebtFilter('piutang')" class="debt-filter-btn px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-bold transition-colors whitespace-nowrap">Piutang</button>
+          <button type="button" data-debt-filter="paid" onclick="setDebtFilter('paid')" class="debt-filter-btn px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-bold transition-colors whitespace-nowrap">Lunas</button>
+        </div>
+
+        <!-- List Kartu Hutang Piutang -->
+        <div id="debt-list-container" class="space-y-3">
+          <!-- Diisi via JS -->
         </div>
       </div>
 
       <!-- BAGIAN B: TARGET TABUNGAN (GOALS) -->
       <div id="lainnya-view-tabungan" class="hidden space-y-4">
-        <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base font-extrabold text-slate-900 dark:text-white tracking-tight">Target Tabungan</h2>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400">Progres celengan impian Anda</p>
-            </div>
-            <button onclick="openAddGoalModal()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-sm transition-colors active:scale-95 shrink-0">
-              + Target
-            </button>
+        <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white tracking-tight">Target Tabungan</h2>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Progres celengan impian Anda</p>
           </div>
+          <button onclick="openAddGoalModal()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-sm transition-colors active:scale-95 shrink-0">
+            + Target
+          </button>
+        </div>
 
-          <!-- Grid Target Impian -->
-          <div id="goals-list-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-            <!-- Diisi via JS -->
-          </div>
+        <!-- Ringkasan Total Target Tabungan -->
+        <div id="goals-summary-card">
+          <!-- Diisi via JS -->
+        </div>
+
+        <!-- Grid Target Impian -->
+        <div id="goals-list-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- Diisi via JS -->
         </div>
       </div>
     </div>
@@ -780,7 +967,7 @@
           <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Catat Transaksi</h2>
           <p class="text-[11px] text-slate-400">Pilih jenis arus kas & isi nominal</p>
         </div>
-        <button type="button" onclick="closeAddTxSheet()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center text-sm font-bold shadow-xs transition-colors shrink-0">✕</button>
+        <button type="button" onclick="closeAddTxSheet()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center leading-none shadow-xs transition-colors shrink-0"><svg class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <!-- Pintasan Cepat (Horizontal Scrollable Chips di Android) -->
@@ -875,7 +1062,7 @@
       <div class="w-10 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto -mt-1 mb-1 sm:hidden"></div>
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
         <h3 class="text-base font-bold text-slate-900 dark:text-white">Ubah Data Transaksi</h3>
-        <button onclick="closeEditModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center text-sm font-bold shadow-xs transition-colors shrink-0">&times;</button>
+        <button onclick="closeEditModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center leading-none shadow-xs transition-colors shrink-0"><svg class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <form id="form-edit-tx" onsubmit="handleSaveEditedTransaction(event)" class="space-y-3">
         <input type="hidden" id="edit-tx-id">
@@ -923,12 +1110,12 @@
       <div class="w-10 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto -mt-1 mb-1 sm:hidden"></div>
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
         <h3 class="text-base font-bold text-slate-900 dark:text-white">Kelola Dompet & Kategori</h3>
-        <button onclick="closeManageCustomModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center text-sm font-bold shadow-xs transition-colors shrink-0">&times;</button>
+        <button onclick="closeManageCustomModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center leading-none shadow-xs transition-colors shrink-0"><svg class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
-      <!-- Bagian 1: Dompet & Saldo Awal -->
+      <!-- Bagian 1: Daftar Dompet -->
       <div class="space-y-2.5">
-        <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Daftar Dompet & Saldo Awal</h4>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Daftar Dompet</h4>
         <div class="flex gap-2">
           <input type="text" id="input-new-wallet-name" placeholder="Nama dompet baru (misal: BCA, SeaBank)" class="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white">
           <button onclick="addNewWallet()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shrink-0">+ Tambah</button>
@@ -974,7 +1161,7 @@
       <div class="w-10 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto -mt-1 mb-1 sm:hidden"></div>
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
         <h3 class="text-base font-bold text-slate-900 dark:text-white">Atur Batas Anggaran</h3>
-        <button onclick="closeSetBudgetModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center text-sm font-bold shadow-xs transition-colors shrink-0">&times;</button>
+        <button onclick="closeSetBudgetModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center leading-none shadow-xs transition-colors shrink-0"><svg class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <form onsubmit="handleSaveBudget(event)" class="space-y-3">
         <div>
@@ -993,16 +1180,16 @@
     </div>
   </div>
 
-  <!-- 3b. Modal Edit Saldo Awal Dompet (Bottom Sheet) -->
+  <!-- 3b. Modal Edit Saldo Riil Dompet (Bottom Sheet) -->
   <div id="modal-edit-starting-balance" onclick="if(event.target===this) closeEditStartingBalanceModal()" class="fixed inset-0 z-50 bg-slate-900/60 hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border-t sm:border border-slate-200 dark:border-slate-800 space-y-4 safe-bottom animate-sheet-up">
       <div class="w-10 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto -mt-1 mb-1 sm:hidden"></div>
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
         <div>
-          <h3 class="text-base font-bold text-slate-900 dark:text-white">Atur Saldo Awal</h3>
-          <p class="text-[11px] text-slate-400">Sesuaikan saldo mula-mula dompet</p>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Edit Saldo Riil</h3>
+          <p class="text-[11px] text-slate-400">Sesuaikan saldo dompet saat ini</p>
         </div>
-        <button type="button" onclick="closeEditStartingBalanceModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center text-sm font-bold shadow-xs transition-colors shrink-0">&times;</button>
+        <button type="button" onclick="closeEditStartingBalanceModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center leading-none shadow-xs transition-colors shrink-0"><svg class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <form onsubmit="handleSaveStartingBalance(event)" class="space-y-3.5">
         <input type="hidden" id="edit-sb-wallet-name" value="">
@@ -1010,11 +1197,12 @@
           <!-- Diisi via JS -->
         </div>
         <div>
-          <label for="input-starting-balance" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nominal Saldo Awal (Rp)</label>
+          <label for="input-starting-balance" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nominal Saldo Riil (Rp)</label>
           <div class="relative">
             <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-sm font-semibold text-slate-400">Rp</span>
             <input type="text" id="input-starting-balance" inputmode="numeric" placeholder="0" class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm font-extrabold tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
           </div>
+          <p class="text-[10px] text-slate-400 mt-1.5">Saldo dompet akan langsung disesuaikan ke nominal ini tanpa mengubah riwayat transaksi.</p>
         </div>
         <div class="flex gap-2 pt-2">
           <button type="button" onclick="closeEditStartingBalanceModal()" class="flex-1 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300">Batal</button>
@@ -1030,7 +1218,7 @@
       <div class="w-10 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto -mt-1 mb-1 sm:hidden"></div>
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
         <h3 class="text-base font-bold text-slate-900 dark:text-white">Tambah Hutang / Piutang</h3>
-        <button onclick="closeAddDebtModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center text-sm font-bold shadow-xs transition-colors shrink-0">&times;</button>
+        <button onclick="closeAddDebtModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center leading-none shadow-xs transition-colors shrink-0"><svg class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <form onsubmit="handleSaveDebt(event)" class="space-y-3">
         <div>
@@ -1070,7 +1258,7 @@
       <div class="w-10 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto -mt-1 mb-1 sm:hidden"></div>
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
         <h3 class="text-base font-bold text-slate-900 dark:text-white">Tambah Target Tabungan</h3>
-        <button onclick="closeAddGoalModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center text-sm font-bold shadow-xs transition-colors shrink-0">&times;</button>
+        <button onclick="closeAddGoalModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center leading-none shadow-xs transition-colors shrink-0"><svg class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <form onsubmit="handleSaveGoal(event)" class="space-y-3">
         <div>
@@ -1103,7 +1291,7 @@
       <div class="w-10 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto -mt-1 mb-1 sm:hidden"></div>
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
         <h3 class="text-base font-bold text-slate-900 dark:text-white">Tambah Tabungan</h3>
-        <button onclick="closeDepositGoalModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center text-sm font-bold shadow-xs transition-colors shrink-0">&times;</button>
+        <button onclick="closeDepositGoalModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center leading-none shadow-xs transition-colors shrink-0"><svg class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <form onsubmit="handleDepositGoal(event)" class="space-y-3">
         <input type="hidden" id="deposit-goal-id">
@@ -1126,7 +1314,7 @@
       <div class="w-10 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto -mt-1 mb-1 sm:hidden"></div>
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
         <h3 class="text-base font-bold text-slate-900 dark:text-white">Pengaturan Kunci PIN</h3>
-        <button onclick="closePinSettingModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center text-sm font-bold shadow-xs transition-colors shrink-0">&times;</button>
+        <button onclick="closePinSettingModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center leading-none shadow-xs transition-colors shrink-0"><svg class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="space-y-3">
         <p class="text-xs text-slate-500 dark:text-slate-400">PIN 4 digit membantu mencegah akses kasual ke layar aplikasi pada perangkat ini. PIN tidak mengenkripsi data dan bukan pengganti keamanan perangkat.</p>
@@ -1154,7 +1342,7 @@
             <p class="text-[11px] text-slate-500 dark:text-slate-400">Autentikasi Supabase Email & Password</p>
           </div>
         </div>
-        <button onclick="closeCloudAuthModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center text-sm font-bold shadow-xs transition-colors shrink-0">&times;</button>
+        <button onclick="closeCloudAuthModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center leading-none shadow-xs transition-colors shrink-0"><svg class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <!-- Container Konten Dinamis Akun -->
@@ -1176,7 +1364,7 @@
             <p class="text-[11px] text-slate-500 dark:text-slate-400">Pilih versi data yang ingin Anda pertahankan</p>
           </div>
         </div>
-        <button onclick="ConflictManager.closeDialog()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center text-sm font-bold shadow-xs transition-colors shrink-0">&times;</button>
+        <button onclick="ConflictManager.closeDialog()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center leading-none shadow-xs transition-colors shrink-0"><svg class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <!-- Container Konten Dinamis Konflik -->
@@ -1198,7 +1386,7 @@
             <p class="text-[11px] text-slate-400">FinTrack Pro Mobile Guide</p>
           </div>
         </div>
-        <button onclick="closeGuideModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center text-sm font-bold shadow-xs transition-colors shrink-0">&times;</button>
+        <button onclick="closeGuideModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center leading-none shadow-xs transition-colors shrink-0"><svg class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <div class="space-y-3">
@@ -1218,7 +1406,7 @@
             <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100">Pantau Saldo Riil Dompet</h4>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-            Buka menu <b>Dompet</b> di bawah untuk melihat akumulasi dana riil di Tunai, DANA, Shopeepay, Gopay, Brilink, BSI, Mandiri, dan atur saldo awal melalui ikon pensil.
+            Buka menu <b>Dompet</b> di bawah untuk melihat akumulasi dana riil di Tunai, DANA, Shopeepay, Gopay, Brilink, BSI, Mandiri, dan sesuaikan saldo riil melalui ikon pensil.
           </p>
         </div>
 
@@ -1259,7 +1447,7 @@
             <span>↻</span>
             <span>Reset UI</span>
           </button>
-          <button type="button" onclick="closeDisplaySettingsModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center text-sm font-bold shadow-xs transition-colors shrink-0">&times;</button>
+          <button type="button" onclick="closeDisplaySettingsModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center leading-none shadow-xs transition-colors shrink-0"><svg class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
       </div>
 
@@ -1282,6 +1470,37 @@
           <button type="button" data-ds-theme="sepia" onclick="DisplaySettings.setTheme('sepia')" class="ds-theme-btn px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2.5 transition-colors active:scale-[0.98]">
             <span class="w-3.5 h-3.5 rounded-full bg-[#e8dcc2] border border-[#b8a27b] shrink-0"></span>
             <span>Sepia</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 1b. Warna Tema / Aksen (Grid 3x2) -->
+      <div class="space-y-2">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Warna Tema</span>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-ds-accent="indigo" onclick="DisplaySettings.setAccent('indigo')" style="--ft-swatch:#4f46e5" class="ds-accent-btn px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-[11px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2 transition-colors active:scale-[0.97]">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#4f46e5] shrink-0"></span>
+            <span class="truncate">Indigo</span>
+          </button>
+          <button type="button" data-ds-accent="blue" onclick="DisplaySettings.setAccent('blue')" style="--ft-swatch:#2563eb" class="ds-accent-btn px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-[11px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2 transition-colors active:scale-[0.97]">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#2563eb] shrink-0"></span>
+            <span class="truncate">Biru</span>
+          </button>
+          <button type="button" data-ds-accent="emerald" onclick="DisplaySettings.setAccent('emerald')" style="--ft-swatch:#059669" class="ds-accent-btn px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-[11px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2 transition-colors active:scale-[0.97]">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#059669] shrink-0"></span>
+            <span class="truncate">Zamrud</span>
+          </button>
+          <button type="button" data-ds-accent="teal" onclick="DisplaySettings.setAccent('teal')" style="--ft-swatch:#0d9488" class="ds-accent-btn px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-[11px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2 transition-colors active:scale-[0.97]">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#0d9488] shrink-0"></span>
+            <span class="truncate">Toska</span>
+          </button>
+          <button type="button" data-ds-accent="brown" onclick="DisplaySettings.setAccent('brown')" style="--ft-swatch:#8c4a1c" class="ds-accent-btn px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-[11px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2 transition-colors active:scale-[0.97]">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#8c4a1c] shrink-0"></span>
+            <span class="truncate">Cokelat</span>
+          </button>
+          <button type="button" data-ds-accent="rose" onclick="DisplaySettings.setAccent('rose')" style="--ft-swatch:#e11d48" class="ds-accent-btn px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-[11px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2 transition-colors active:scale-[0.97]">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#e11d48] shrink-0"></span>
+            <span class="truncate">Mawar</span>
           </button>
         </div>
       </div>
@@ -1330,6 +1549,61 @@
       </button>
     </div>
   </div>
+
+  <!-- 11. Modal Ekspor Laporan PDF Bulanan (Bottom Sheet) -->
+  <div id="modal-export-monthly-pdf" onclick="if(event.target===this) closeMonthlyPdfModal()" class="fixed inset-0 z-50 bg-slate-900/60 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border-t sm:border border-slate-200 dark:border-slate-800 space-y-4 safe-bottom animate-sheet-up">
+      <div class="w-10 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto -mt-1 mb-1 sm:hidden"></div>
+      <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Ekspor Laporan PDF</h3>
+          <p class="text-[11px] text-slate-400">Laporan arus kas bulanan lengkap</p>
+        </div>
+        <button type="button" onclick="closeMonthlyPdfModal()" class="w-8 h-8 rounded-full bg-rose-500 hover:bg-rose-600 active:scale-95 text-white flex items-center justify-center leading-none shadow-xs transition-colors shrink-0"><svg class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="pdf-export-month-select" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Pilih Bulan Laporan</label>
+          <select id="pdf-export-month-select" onchange="updateMonthlyPdfPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-xs font-bold cursor-pointer"></select>
+        </div>
+
+        <div id="pdf-export-preview-box" class="grid grid-cols-2 gap-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 text-[11px]">
+          <div>
+            <span class="text-slate-400 block">Pemasukan</span>
+            <span id="pdf-prev-inc" class="font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">Rp 0</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block">Pengeluaran</span>
+            <span id="pdf-prev-exp" class="font-extrabold text-rose-600 dark:text-rose-400 tabular-nums">Rp 0</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block">Arus Kas Bersih</span>
+            <span id="pdf-prev-net" class="font-extrabold text-slate-900 dark:text-white tabular-nums">Rp 0</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block">Total Transaksi</span>
+            <span id="pdf-prev-count" class="font-extrabold text-indigo-600 dark:text-indigo-400 tabular-nums">0 Catatan</span>
+          </div>
+        </div>
+
+        <p class="text-[10px] text-slate-400 leading-relaxed">
+          Berisi ringkasan arus kas, rincian pengeluaran per kategori, saldo riil dompet, dan tabel mutasi lengkap. Pada dialog cetak, pilih <b>Simpan sebagai PDF</b>.
+        </p>
+
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeMonthlyPdfModal()" class="flex-1 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300">Batal</button>
+          <button type="button" onclick="generateMonthlyPdfReport()" class="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold active:scale-[0.98] transition-colors flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span>Simpan / Cetak PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container Cetak PDF (Hanya muncul saat window.print()) -->
+  <div id="print-report-root"></div>
 
   <!-- Toast Container (Diposisikan di atas Bottom Navigation Android) -->
   <div id="toast-container" class="fixed bottom-20 md:bottom-5 inset-x-4 sm:inset-x-auto sm:right-5 z-50 flex flex-col gap-2 pointer-events-none sm:max-w-sm"></div>
@@ -5911,17 +6185,6 @@
         'tab-anggaran': 'mnav-anggaran',
         'tab-lainnya': 'mnav-lainnya'
       };
-      const subtitleMap = {
-        'tab-arus-kas': 'Beranda & Arus Kas',
-        'tab-dompet': 'Saldo Riil Dompet',
-        'tab-anggaran': 'Batas Anggaran Bulanan',
-        'tab-lainnya': 'Hutang, Piutang & Target'
-      };
-
-      const subEl = document.getElementById('mobile-header-subtitle');
-      if (subEl && subtitleMap[tabId]) {
-        subEl.textContent = subtitleMap[tabId];
-      }
 
       const activeBtn = document.getElementById(btnMap[tabId]);
       if (activeBtn) {
@@ -5948,18 +6211,28 @@
       window.scrollTo(0, 0);
     }
 
-    // ---------- PENGATURAN TAMPILAN (TEMA, FONT, UKURAN TEKS & UI) ----------
+    // ---------- PENGATURAN TAMPILAN (TEMA, WARNA, FONT, UKURAN TEKS & UI) ----------
     const DisplaySettings = {
       STORAGE_KEY: 'fintrack_display_settings',
-      defaults: { theme: 'light', font: 'sans', fontScale: 100, uiScale: 100 },
-      state: { theme: 'light', font: 'sans', fontScale: 100, uiScale: 100 },
+      accentColors: {
+        indigo: '#4f46e5',
+        blue: '#2563eb',
+        emerald: '#059669',
+        teal: '#0d9488',
+        brown: '#8c4a1c',
+        rose: '#e11d48'
+      },
+      defaults: { theme: 'light', accent: 'indigo', font: 'sans', fontScale: 100, uiScale: 100 },
+      state: { theme: 'light', accent: 'indigo', font: 'sans', fontScale: 100, uiScale: 100 },
 
       load() {
         try {
           const saved = JSON.parse(localStorage.getItem(this.STORAGE_KEY) || 'null');
           if (saved && typeof saved === 'object') {
+            const migratedAccent = saved.accent === 'orange' ? 'brown' : saved.accent;
             this.state = {
               theme: ['light', 'dark', 'amoled', 'sepia'].includes(saved.theme) ? saved.theme : 'light',
+              accent: this.accentColors[migratedAccent] ? migratedAccent : 'indigo',
               font: ['sans', 'serif', 'slab', 'mono'].includes(saved.font) ? saved.font : 'sans',
               fontScale: Math.min(120, Math.max(85, Number(saved.fontScale) || 100)),
               uiScale: Math.min(115, Math.max(90, Number(saved.uiScale) || 100))
@@ -5992,6 +6265,7 @@
           html.classList.add('theme-sepia');
         }
 
+        html.setAttribute('data-accent', this.accentColors[this.state.accent] ? this.state.accent : 'indigo');
         html.classList.add(`font-${this.state.font}`);
         html.style.fontSize = `${this.state.fontScale}%`;
 
@@ -6007,8 +6281,9 @@
         // Update meta theme-color
         const metaTheme = document.querySelector('meta[name="theme-color"]');
         if (metaTheme) {
-          const colorMap = { light: '#4f46e5', dark: '#0f172a', amoled: '#000000', sepia: '#f4ecd8' };
-          metaTheme.setAttribute('content', colorMap[this.state.theme] || '#4f46e5');
+          const lightAccent = this.accentColors[this.state.accent] || '#4f46e5';
+          const colorMap = { light: lightAccent, dark: '#0f172a', amoled: '#000000', sepia: '#f4ecd8' };
+          metaTheme.setAttribute('content', colorMap[this.state.theme] || lightAccent);
         }
 
         this.syncUI();
@@ -6017,6 +6292,11 @@
       syncUI() {
         document.querySelectorAll('.ds-theme-btn').forEach(btn => {
           btn.classList.toggle('ds-opt-active', btn.getAttribute('data-ds-theme') === this.state.theme);
+        });
+        document.querySelectorAll('.ds-accent-btn').forEach(btn => {
+          const active = btn.getAttribute('data-ds-accent') === this.state.accent;
+          btn.classList.toggle('ds-opt-active', active);
+          btn.classList.toggle('ds-accent-active', active);
         });
         document.querySelectorAll('.ds-font-btn').forEach(btn => {
           btn.classList.toggle('ds-opt-active', btn.getAttribute('data-ds-font') === this.state.font);
@@ -6030,6 +6310,13 @@
       setTheme(theme) {
         if (!['light', 'dark', 'amoled', 'sepia'].includes(theme)) return;
         this.state.theme = theme;
+        this.save();
+        this.apply();
+      },
+
+      setAccent(accent) {
+        if (!this.accentColors[accent]) return;
+        this.state.accent = accent;
         this.save();
         this.apply();
       },
@@ -6530,10 +6817,10 @@
 
       if (hintEl && doneBtn) {
         if (isWalletReorderMode) {
-          hintEl.innerHTML = `<span class="text-indigo-600 dark:text-indigo-400 font-bold">Mode Urutkan Aktif: Gunakan panah naik/turun untuk memindah posisi dompet</span>`;
+          hintEl.innerHTML = `<span class="text-indigo-600 dark:text-indigo-400 font-bold">Mode Edit aktif: Edit saldo atau atur urutan</span>`;
           doneBtn.classList.remove('hidden');
         } else {
-          hintEl.innerHTML = `<svg class="w-3.5 h-3.5 text-indigo-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg><span>Tekan lama pada kartu dompet untuk mengubah urutan</span>`;
+          hintEl.innerHTML = `<svg class="w-3.5 h-3.5 text-indigo-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg><span>Tekan lama kartu dompet untuk urutkan &amp; edit saldo</span>`;
           doneBtn.classList.add('hidden');
         }
       }
@@ -6568,24 +6855,25 @@
                     <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate">${w}</h3>
                     <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 shrink-0">${visual.typeLabel}</span>
                   </div>
-                  <span class="text-[11px] text-slate-400 tabular-nums block mt-0.5">Saldo Awal: ${formatIDR(b.starting)}</span>
                 </div>
               </div>
 
               ${isWalletReorderMode ? `
-                <div class="flex items-center gap-1 shrink-0">
-                  <button type="button" onclick="moveWalletOrder(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} aria-label="Pindah ke Atas" class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 disabled:opacity-30 flex items-center justify-center active:scale-90 transition-colors">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+                <div class="flex items-center gap-1.5 shrink-0" onpointerdown="event.stopPropagation()">
+                  <button type="button" onclick="editStartingBalance('${safeName}')" title="Edit Saldo Riil" aria-label="Edit Saldo Riil" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/70 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors active:scale-90">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
                   </button>
-                  <button type="button" onclick="moveWalletOrder(${idx}, 1)" ${idx === visibleWallets.length - 1 ? 'disabled' : ''} aria-label="Pindah ke Bawah" class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 disabled:opacity-30 flex items-center justify-center active:scale-90 transition-colors">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                  </button>
+                  <span class="w-px h-5 bg-slate-200 dark:bg-slate-700" aria-hidden="true"></span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" onclick="moveWalletOrder(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} aria-label="Pindah ke Atas" class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 disabled:opacity-30 flex items-center justify-center active:scale-90 transition-colors">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+                    </button>
+                    <button type="button" onclick="moveWalletOrder(${idx}, 1)" ${idx === visibleWallets.length - 1 ? 'disabled' : ''} aria-label="Pindah ke Bawah" class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 disabled:opacity-30 flex items-center justify-center active:scale-90 transition-colors">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                  </div>
                 </div>
-              ` : `
-                <button type="button" onclick="editStartingBalance('${safeName}')" title="Atur Saldo Awal" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center justify-center transition-colors shrink-0 active:scale-95">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
-                </button>
-              `}
+              ` : ''}
             </div>
 
             <div class="flex items-end justify-between gap-2 pt-0.5">
@@ -6627,7 +6915,7 @@
       isWalletReorderMode = Boolean(enable);
       renderWalletCards();
       if (isWalletReorderMode) {
-        showToast('Mode atur urutan dompet aktif. Gunakan tombol panah.', 'info');
+        showToast('Mode edit aktif. Edit saldo atau urutkan dompet.', 'info');
       } else {
         populateDropdowns();
       }
@@ -6652,9 +6940,11 @@
       const inputEl = document.getElementById('input-starting-balance');
       if (!modal || !hiddenName || !inputEl) return;
 
-      const cur = Number(startingBalances[walletName] || 0);
+      const balances = calculateRealBalances();
+      const b = balances[walletName] || { current: 0 };
+      const curReal = Number(b.current || 0);
       hiddenName.value = walletName;
-      inputEl.value = cur > 0 ? new Intl.NumberFormat('id-ID').format(Math.round(cur)) : '';
+      inputEl.value = curReal > 0 ? new Intl.NumberFormat('id-ID').format(Math.round(curReal)) : (curReal === 0 ? '' : '0');
 
       if (labelEl) {
         const visual = getWalletVisual(walletName);
@@ -6662,7 +6952,7 @@
           <span class="w-9 h-9 rounded-xl border ${visual.bgClass} flex items-center justify-center shrink-0">${visual.svg}</span>
           <div class="min-w-0">
             <p class="text-xs font-extrabold text-slate-900 dark:text-white truncate">${walletName}</p>
-            <p class="text-[10px] text-slate-400">Saat ini: <span class="tabular-nums font-semibold">${formatIDR(cur)}</span></p>
+            <p class="text-[10px] text-slate-400">Saldo saat ini: <span class="tabular-nums font-semibold ${curReal < 0 ? 'text-rose-500' : ''}">${formatIDR(curReal)}</span></p>
           </div>
         `;
       }
@@ -6692,9 +6982,19 @@
       if (!walletName) return;
 
       const cleaned = String(inputEl.value || '').replace(/[^0-9]/g, '');
-      const num = cleaned === '' ? 0 : Number(cleaned);
-      if (!Number.isSafeInteger(num) || num < 0) {
-        showToast('Saldo awal tidak valid. Masukkan angka rupiah yang benar.', 'warning');
+      const targetReal = cleaned === '' ? 0 : Number(cleaned);
+      if (!Number.isSafeInteger(targetReal) || targetReal < 0) {
+        showToast('Nominal saldo tidak valid. Masukkan angka rupiah yang benar.', 'warning');
+        return;
+      }
+
+      // Konversi saldo riil target ke offset startingBalance agar transaksi tidak berubah
+      const balances = calculateRealBalances();
+      const wb = balances[walletName] || { inflow: 0, outflow: 0 };
+      const netTx = Math.round((Number(wb.inflow) || 0) - (Number(wb.outflow) || 0));
+      const num = targetReal - netTx;
+      if (!Number.isSafeInteger(num)) {
+        showToast('Saldo gagal dihitung. Periksa kembali nominal yang dimasukkan.', 'warning');
         return;
       }
 
@@ -6727,7 +7027,7 @@
         await DAL.put('startingBalances', sbRecord);
         const savedLocal = await DAL.get('startingBalances', sbRecord.id);
         if (!savedLocal || Number(savedLocal.amount) !== num) {
-          throw new Error('Saldo awal gagal diverifikasi di penyimpanan lokal.');
+          throw new Error('Saldo gagal diverifikasi di penyimpanan lokal.');
         }
 
         await ChangeTracker.record('startingBalances', sbRecord.id, isNew ? 'create' : 'update');
@@ -6739,23 +7039,32 @@
 
         startingBalances[walletName] = num;
         renderWalletCards();
+        if (typeof renderSummary === 'function') renderSummary();
         if (typeof SyncManager !== 'undefined' && typeof SyncManager.refreshPendingBadge === 'function') {
           await SyncManager.refreshPendingBadge();
         }
         closeEditStartingBalanceModal();
-        showToast(`Saldo awal ${walletName} diperbarui.`, 'success');
+        showToast(`Saldo ${walletName} diperbarui menjadi ${formatIDR(targetReal)}.`, 'success');
       } catch (err) {
-        console.error('[Starting Balance] Gagal menyimpan saldo awal:', err);
-        showToast(`Saldo awal gagal diproses: ${err.message || String(err)}`, 'danger');
+        console.error('[Real Balance] Gagal menyimpan saldo riil:', err);
+        showToast(`Saldo gagal diproses: ${err.message || String(err)}`, 'danger');
       }
     }
 
     // ---------- BATAS ANGGARAN (BUDGETING) ----------
-    function openSetBudgetModal() {
+    function openSetBudgetModal(preselectCat = null) {
       const sel = document.getElementById('select-budget-category');
+      const limitInput = document.getElementById('input-budget-limit');
       sel.innerHTML = '';
-      customCategories.expense.forEach(c => sel.innerHTML += `<option value="${c}">${c}</option>`);
-      document.getElementById('input-budget-limit').value = '';
+      customCategories.expense.forEach(c => {
+        const selected = preselectCat && c === preselectCat ? ' selected' : '';
+        sel.innerHTML += `<option value="${c}"${selected}>${c}</option>`;
+      });
+      if (preselectCat && budgets[preselectCat]) {
+        limitInput.value = new Intl.NumberFormat('id-ID').format(Math.round(budgets[preselectCat]));
+      } else {
+        limitInput.value = '';
+      }
       document.getElementById('modal-set-budget').classList.remove('hidden');
       document.getElementById('modal-set-budget').classList.add('flex');
     }
@@ -6822,10 +7131,12 @@
     }
 
     function renderBudgets() {
+      const summaryEl = document.getElementById('budget-summary-card');
       const container = document.getElementById('budget-items-container');
       const catsWithBudget = Object.keys(budgets);
 
       if (catsWithBudget.length === 0) {
+        if (summaryEl) summaryEl.innerHTML = '';
         container.innerHTML = `
           <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 text-center py-12 px-4 text-slate-400 text-xs flex flex-col items-center">
             <div class="w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-2.5">
@@ -6837,50 +7148,129 @@
         return;
       }
 
-      const curMonthKey = getYearMonthKey(new Date().toISOString());
+      const now = new Date();
+      const curMonthKey = getYearMonthKey(now.toISOString());
+      const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+      const daysLeft = Math.max(1, daysInMonth - now.getDate() + 1);
+      const curMonthLabel = now.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+
       const curMonthExpenses = {};
       transactions.filter(t => !t.deletedAt && t.type === 'expense' && getYearMonthKey(t.date) === curMonthKey).forEach(t => {
-        curMonthExpenses[t.category] = (curMonthExpenses[t.category] || 0) + t.amount;
+        curMonthExpenses[t.category] = (curMonthExpenses[t.category] || 0) + (Number(t.amount) || 0);
       });
 
-      container.innerHTML = catsWithBudget.map(cat => {
-        const limit = budgets[cat];
+      const items = catsWithBudget.map(cat => {
+        const limit = Number(budgets[cat]) || 0;
         const spent = curMonthExpenses[cat] || 0;
-        const pct = Math.min(100, (spent / limit) * 100);
-        let colorBar = 'bg-emerald-500';
-        let statusBadge = `<span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-md">Aman</span>`;
+        const rawPct = limit > 0 ? (spent / limit) * 100 : 0;
+        return { cat, limit, spent, rawPct, pct: Math.min(100, rawPct), remaining: limit - spent };
+      }).sort((a, b) => b.rawPct - a.rawPct);
 
-        if (pct >= 100) {
-          colorBar = 'bg-rose-500';
-          statusBadge = `<span class="text-[10px] font-bold text-rose-600 bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded-md">Melebihi Batas!</span>`;
-        } else if (pct >= 75) {
-          colorBar = 'bg-amber-500';
-          statusBadge = `<span class="text-[10px] font-bold text-amber-600 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded-md">Peringatan</span>`;
-        }
+      const totalLimit = items.reduce((s, it) => s + it.limit, 0);
+      const totalSpent = items.reduce((s, it) => s + it.spent, 0);
+      const totalRemaining = totalLimit - totalSpent;
+      const totalPct = totalLimit > 0 ? Math.min(100, (totalSpent / totalLimit) * 100) : 0;
+      const totalRawPct = totalLimit > 0 ? (totalSpent / totalLimit) * 100 : 0;
+      const overCount = items.filter(it => it.rawPct >= 100).length;
 
-        return `
-          <div class="p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs space-y-2.5">
+      let summaryBarCls = 'bg-emerald-500';
+      let summaryBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30">Terkendali</span>`;
+      if (totalRawPct >= 100 || overCount > 0) {
+        summaryBarCls = 'bg-rose-500';
+        summaryBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-500/30">${overCount > 0 ? `${overCount} Melebihi` : 'Melebihi'}</span>`;
+      } else if (totalRawPct >= 75) {
+        summaryBarCls = 'bg-amber-500';
+        summaryBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/30">Waspada</span>`;
+      }
+
+      if (summaryEl) {
+        summaryEl.innerHTML = `
+          <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950 border border-slate-200/90 dark:border-slate-800 shadow-sm dark:shadow-lg space-y-3 transition-colors">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
-                <h4 class="text-sm font-bold text-slate-900 dark:text-white truncate">${cat}</h4>
-                <p class="text-[11px] text-slate-400 tabular-nums">Batas: ${formatIDR(limit)} / bulan</p>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-300 block">Total Anggaran • ${curMonthLabel}</span>
+                <div class="flex items-baseline flex-wrap gap-x-2 gap-y-0.5 mt-1">
+                  <p class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">${formatIDR(totalSpent)}</p>
+                  <span class="text-xs font-semibold text-slate-400 tabular-nums">dari ${formatIDR(totalLimit)}</span>
+                </div>
+              </div>
+              ${summaryBadge}
+            </div>
+            <div class="space-y-1.5">
+              <div class="w-full h-2.5 bg-slate-100 dark:bg-white/10 rounded-full overflow-hidden">
+                <div class="${summaryBarCls} h-full rounded-full transition-all duration-500" style="width: ${totalPct}%"></div>
+              </div>
+              <div class="flex items-center justify-between gap-2 text-[11px] font-semibold tabular-nums">
+                <span class="${totalRemaining >= 0 ? 'text-slate-600 dark:text-slate-300' : 'text-rose-600 dark:text-rose-400'}">
+                  ${totalRemaining >= 0 ? `Sisa kuota: ${formatIDR(totalRemaining)}` : `Lewat batas: ${formatIDR(Math.abs(totalRemaining))}`}
+                </span>
+                <span class="text-slate-500 dark:text-slate-400">${Math.round(totalRawPct)}% • ${daysLeft} hari lagi</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = items.map(it => {
+        const { cat, limit, spent, pct, rawPct, remaining } = it;
+        const safeCat = cat.replace(/'/g, "\\'");
+        const iconSvg = typeof getCategorySvg === 'function' ? getCategorySvg(cat, 'expense') : '';
+
+        let colorBar = 'bg-emerald-500';
+        let iconTint = 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border-emerald-200/70 dark:border-emerald-900/60';
+        let cardBorder = 'border-slate-200/90 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-800';
+        let statusBadge = `<span class="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/70 dark:border-emerald-500/30 px-2 py-0.5 rounded-full">Aman</span>`;
+
+        if (rawPct >= 100) {
+          colorBar = 'bg-rose-500';
+          iconTint = 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border-rose-200/70 dark:border-rose-900/60';
+          cardBorder = 'border-rose-200/90 dark:border-rose-900/60 hover:border-rose-300';
+          statusBadge = `<span class="text-[10px] font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-500/15 border border-rose-200/70 dark:border-rose-500/30 px-2 py-0.5 rounded-full">Melebihi</span>`;
+        } else if (rawPct >= 75) {
+          colorBar = 'bg-amber-500';
+          iconTint = 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border-amber-200/70 dark:border-amber-900/60';
+          cardBorder = 'border-amber-200/90 dark:border-amber-900/60 hover:border-amber-300';
+          statusBadge = `<span class="text-[10px] font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 border border-amber-200/70 dark:border-amber-500/30 px-2 py-0.5 rounded-full">Waspada</span>`;
+        }
+
+        const safeDaily = remaining > 0 ? Math.floor(remaining / daysLeft) : 0;
+        const dailyHint = remaining >= 0
+          ? `<span class="text-[11px] font-semibold text-slate-400 tabular-nums">~${formatCompactIDR(safeDaily) || '0'}/hari</span>`
+          : `<span class="text-[11px] font-bold text-rose-600 dark:text-rose-400 tabular-nums">Over ${Math.round(rawPct - 100)}%</span>`;
+
+        return `
+          <div onclick="openSetBudgetModal('${safeCat}')" class="p-4 rounded-2xl border ${cardBorder} bg-white dark:bg-slate-900 shadow-xs space-y-3 cursor-pointer transition-colors active:scale-[0.99]">
+            <div class="flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-10 h-10 rounded-2xl border ${iconTint} flex items-center justify-center shrink-0">
+                  ${iconSvg}
+                </span>
+                <div class="min-w-0">
+                  <h4 class="text-sm font-bold text-slate-900 dark:text-white truncate">${cat}</h4>
+                  <p class="text-[11px] text-slate-400 tabular-nums">Batas ${formatIDR(limit)} / bln</p>
+                </div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 ${statusBadge}
-                <button onclick="deleteBudget('${cat.replace(/'/g, "\\'")}')" title="Hapus Anggaran" class="w-7 h-7 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center justify-center transition-colors">
+                <button type="button" onclick="event.stopPropagation(); deleteBudget('${safeCat}')" title="Hapus Anggaran" aria-label="Hapus Anggaran" class="w-7 h-7 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center justify-center transition-colors">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                 </button>
               </div>
             </div>
-            <div>
-              <div class="flex justify-between text-xs mb-1.5 font-semibold tabular-nums">
-                <span class="text-slate-500 dark:text-slate-400">Terpakai: <b class="text-slate-800 dark:text-slate-200">${formatIDR(spent)}</b></span>
-                <span class="text-slate-700 dark:text-slate-300">${pct.toFixed(0)}%</span>
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs font-semibold tabular-nums">
+                <span class="text-slate-500 dark:text-slate-400">Terpakai <b class="text-slate-900 dark:text-white">${formatIDR(spent)}</b></span>
+                <span class="${rawPct >= 100 ? 'text-rose-600 dark:text-rose-400' : (rawPct >= 75 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400')} font-bold">${Math.round(rawPct)}%</span>
               </div>
-              <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-                <div class="${colorBar} h-full rounded-full transition-colors duration-500" style="width: ${pct}%"></div>
+              <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="${colorBar} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
               </div>
-              <p class="text-[11px] text-slate-400 mt-1.5 tabular-nums">${limit - spent >= 0 ? `Sisa kuota: ${formatIDR(limit - spent)}` : `Melebihi batas ${formatIDR(spent - limit)}`}</p>
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-[11px] font-medium tabular-nums ${remaining >= 0 ? 'text-slate-500 dark:text-slate-400' : 'text-rose-600 dark:text-rose-400 font-bold'}">
+                  ${remaining >= 0 ? `Sisa: ${formatIDR(remaining)}` : `Melebihi: ${formatIDR(Math.abs(remaining))}`}
+                </p>
+                ${dailyHint}
+              </div>
             </div>
           </div>
         `;
@@ -6965,59 +7355,129 @@
       }
     }
 
+    let currentDebtFilter = 'all';
+
+    function setDebtFilter(filter) {
+      currentDebtFilter = ['all', 'hutang', 'piutang', 'paid'].includes(filter) ? filter : 'all';
+      const activeCls = 'debt-filter-btn px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-[11px] font-bold transition-colors whitespace-nowrap';
+      const inactiveCls = 'debt-filter-btn px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-bold transition-colors whitespace-nowrap';
+      document.querySelectorAll('.debt-filter-btn').forEach(btn => {
+        btn.className = btn.getAttribute('data-debt-filter') === currentDebtFilter ? activeCls : inactiveCls;
+      });
+      renderDebts();
+    }
+
+    function getDueDateStatus(dueDateStr, isPaid) {
+      if (!dueDateStr || isPaid) return null;
+      const key = parseLocalDateKey(dueDateStr);
+      if (!key) return null;
+      const due = new Date(`${key}T00:00:00`);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffDays = Math.round((due - today) / 86400000);
+      if (diffDays < 0) {
+        return { label: `Telat ${Math.abs(diffDays)} hari`, cls: 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-200/80 dark:border-rose-500/30', rank: diffDays };
+      }
+      if (diffDays === 0) {
+        return { label: 'Jatuh tempo hari ini', cls: 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-200/80 dark:border-amber-500/30', rank: 0 };
+      }
+      if (diffDays <= 7) {
+        return { label: `${diffDays} hari lagi`, cls: 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-200/80 dark:border-amber-500/30', rank: diffDays };
+      }
+      return { label: `${diffDays} hari lagi`, cls: 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200/80 dark:border-slate-700', rank: diffDays };
+    }
+
     function renderDebts() {
       const container = document.getElementById('debt-list-container');
+      const activeDebts = debts.filter(d => d && !d.deletedAt);
       let totalHutang = 0;
       let totalPiutang = 0;
 
-      debts.forEach(d => {
-        if (!d.deletedAt && !d.isPaid) {
-          if (d.type === 'hutang') totalHutang += d.amount;
-          if (d.type === 'piutang') totalPiutang += d.amount;
+      activeDebts.forEach(d => {
+        if (!d.isPaid) {
+          if (d.type === 'hutang') totalHutang += Number(d.amount) || 0;
+          if (d.type === 'piutang') totalPiutang += Number(d.amount) || 0;
         }
       });
 
       document.getElementById('total-hutang-saya').textContent = formatIDR(totalHutang);
       document.getElementById('total-piutang-saya').textContent = formatIDR(totalPiutang);
 
-      if (debts.length === 0) {
+      const netEl = document.getElementById('debt-net-position');
+      if (netEl) {
+        const net = totalPiutang - totalHutang;
+        netEl.textContent = (net > 0 ? '+' : (net < 0 ? '-' : '')) + formatIDR(Math.abs(net));
+        netEl.className = `font-extrabold tabular-nums ${net > 0 ? 'text-emerald-600 dark:text-emerald-400' : (net < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-600 dark:text-slate-300')}`;
+      }
+
+      const filtered = activeDebts.filter(d => {
+        if (currentDebtFilter === 'hutang') return !d.isPaid && d.type === 'hutang';
+        if (currentDebtFilter === 'piutang') return !d.isPaid && d.type === 'piutang';
+        if (currentDebtFilter === 'paid') return Boolean(d.isPaid);
+        return true;
+      }).sort((a, b) => {
+        if (Boolean(a.isPaid) !== Boolean(b.isPaid)) return a.isPaid ? 1 : -1;
+        const ka = a.dueDate ? parseLocalDateKey(a.dueDate) : '9999-12-31';
+        const kb = b.dueDate ? parseLocalDateKey(b.dueDate) : '9999-12-31';
+        return (ka || '9999-12-31').localeCompare(kb || '9999-12-31');
+      });
+
+      if (filtered.length === 0) {
+        const emptyMsg = activeDebts.length === 0
+          ? 'Belum ada catatan hutang atau piutang.'
+          : 'Tidak ada catatan pada filter ini.';
         container.innerHTML = `
-          <div class="text-center py-10 text-slate-400 text-xs flex flex-col items-center">
-            <div class="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center mb-2.5">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 text-center py-12 px-4 text-slate-400 text-xs flex flex-col items-center">
+            <div class="w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-2.5">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
             </div>
-            Belum ada catatan hutang atau piutang.
+            ${emptyMsg}
           </div>
         `;
         return;
       }
 
-      container.innerHTML = debts.map(d => {
+      const checkSvg = `<svg class="w-3.5 h-3.5 block" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>`;
+
+      container.innerHTML = filtered.map(d => {
         const isHutang = d.type === 'hutang';
         const badgeColor = isHutang
-          ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border-rose-200/80 dark:border-rose-900/60'
-          : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border-emerald-200/80 dark:border-emerald-900/60';
+          ? 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-200/80 dark:border-rose-500/30'
+          : 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-500/30';
         const typeLabel = isHutang ? 'Hutang' : 'Piutang';
+        const dueInfo = getDueDateStatus(d.dueDate, d.isPaid);
+        const cardBorder = d.isPaid
+          ? 'border-slate-200/70 dark:border-slate-800/70 opacity-65'
+          : (dueInfo && dueInfo.rank < 0
+            ? 'border-rose-200/90 dark:border-rose-900/60'
+            : 'border-slate-200/90 dark:border-slate-800');
 
         return `
-          <div class="p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 flex items-center justify-between gap-2.5 transition-opacity ${d.isPaid ? 'opacity-60' : ''}">
-            <div class="flex items-start sm:items-center gap-2.5 min-w-0">
-              <button onclick="toggleDebtStatus('${d.id}')" title="${d.isPaid ? 'Tandai Belum Lunas' : 'Tandai Lunas'}" class="mt-0.5 sm:mt-0 w-6 h-6 rounded-full border-2 shrink-0 ${d.isPaid ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-700 hover:border-indigo-500'} flex items-center justify-center text-xs transition-colors">
-                ${d.isPaid ? '✓' : ''}
-              </button>
-              <div class="min-w-0">
-                <div class="flex items-center flex-wrap gap-1.5">
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-md border ${badgeColor}">${typeLabel}</span>
-                  <h4 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate ${d.isPaid ? 'line-through text-slate-400' : ''}">${d.person}</h4>
+          <div class="p-4 rounded-2xl border ${cardBorder} bg-white dark:bg-slate-900 shadow-xs space-y-2.5 transition-colors">
+            <div class="flex items-start justify-between gap-2.5">
+              <div class="flex items-start gap-3 min-w-0">
+                <button type="button" onclick="toggleDebtStatus('${d.id}')" title="${d.isPaid ? 'Tandai Belum Lunas' : 'Tandai Lunas'}" aria-label="${d.isPaid ? 'Tandai Belum Lunas' : 'Tandai Lunas'}" class="mt-0.5 w-6 h-6 rounded-full border-2 shrink-0 ${d.isPaid ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-600 hover:border-indigo-500'} flex items-center justify-center transition-colors active:scale-90">
+                  ${d.isPaid ? checkSvg : ''}
+                </button>
+                <div class="min-w-0">
+                  <div class="flex items-center flex-wrap gap-1.5">
+                    <h4 class="text-sm font-bold text-slate-900 dark:text-white truncate ${d.isPaid ? 'line-through text-slate-400 dark:text-slate-500' : ''}">${d.person}</h4>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border leading-none ${badgeColor}">${typeLabel}</span>
+                    ${d.isPaid ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full border leading-none bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-500/30">Lunas</span>` : ''}
+                  </div>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">${d.notes || 'Tanpa catatan'}</p>
                 </div>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">${d.notes || 'Tanpa catatan'} • ${d.dueDate ? formatDate(d.dueDate) : 'Bebas'}</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-sm font-extrabold tabular-nums ${d.isPaid ? 'text-slate-400 line-through' : (isHutang ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400')}">${formatIDR(d.amount)}</span>
+                <button type="button" onclick="deleteDebt('${d.id}')" title="Hapus Catatan" aria-label="Hapus Catatan" class="w-7 h-7 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center justify-center transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                </button>
               </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <span class="text-xs sm:text-sm font-extrabold tabular-nums ${isHutang ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">${formatIDR(d.amount)}</span>
-              <button onclick="deleteDebt('${d.id}')" title="Hapus Catatan" class="w-7 h-7 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center justify-center transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-              </button>
+            <div class="flex items-center justify-between gap-2 pl-9 text-[11px]">
+              <span class="text-slate-400">Jatuh tempo: <b class="text-slate-600 dark:text-slate-300 font-semibold">${d.dueDate ? formatDate(d.dueDate) : 'Bebas'}</b></span>
+              ${dueInfo ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full border leading-none ${dueInfo.cls}">${dueInfo.label}</span>` : ''}
             </div>
           </div>
         `;
@@ -7129,10 +7589,14 @@
     }
 
     function renderGoals() {
+      const summaryEl = document.getElementById('goals-summary-card');
       const container = document.getElementById('goals-list-container');
-      if (goals.length === 0) {
+      const activeGoals = goals.filter(g => g && !g.deletedAt);
+
+      if (activeGoals.length === 0) {
+        if (summaryEl) summaryEl.innerHTML = '';
         container.innerHTML = `
-          <div class="col-span-full text-center py-10 text-slate-400 text-xs flex flex-col items-center">
+          <div class="col-span-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 text-center py-12 px-4 text-slate-400 text-xs flex flex-col items-center">
             <div class="w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-2.5">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
             </div>
@@ -7142,15 +7606,79 @@
         return;
       }
 
-      container.innerHTML = goals.map(g => {
-        const pct = Math.min(100, (g.currentAmount / g.targetAmount) * 100);
-        const isDone = pct >= 100;
+      const totalSaved = activeGoals.reduce((s, g) => s + (Number(g.currentAmount) || 0), 0);
+      const totalTarget = activeGoals.reduce((s, g) => s + (Number(g.targetAmount) || 0), 0);
+      const totalRemaining = Math.max(0, totalTarget - totalSaved);
+      const totalPct = totalTarget > 0 ? Math.min(100, (totalSaved / totalTarget) * 100) : 0;
+      const doneCount = activeGoals.filter(g => (Number(g.currentAmount) || 0) >= (Number(g.targetAmount) || 1)).length;
+
+      if (summaryEl) {
+        summaryEl.innerHTML = `
+          <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950 border border-slate-200/90 dark:border-slate-800 shadow-sm dark:shadow-lg space-y-3 transition-colors">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-300 block">Total Tabungan Target</span>
+                <div class="flex items-baseline flex-wrap gap-x-2 gap-y-0.5 mt-1">
+                  <p class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">${formatIDR(totalSaved)}</p>
+                  <span class="text-xs font-semibold text-slate-400 tabular-nums">dari ${formatIDR(totalTarget)}</span>
+                </div>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${doneCount === activeGoals.length ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-500/30' : 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-200/80 dark:border-indigo-800/80'}">${doneCount}/${activeGoals.length} Tercapai</span>
+            </div>
+            <div class="space-y-1.5">
+              <div class="w-full h-2.5 bg-slate-100 dark:bg-white/10 rounded-full overflow-hidden">
+                <div class="${doneCount === activeGoals.length ? 'bg-emerald-500' : 'bg-indigo-600'} h-full rounded-full transition-all duration-500" style="width: ${totalPct}%"></div>
+              </div>
+              <div class="flex items-center justify-between gap-2 text-[11px] font-semibold tabular-nums">
+                <span class="text-slate-600 dark:text-slate-300">${totalRemaining > 0 ? `Kurang total: ${formatIDR(totalRemaining)}` : 'Semua target tercapai!'}</span>
+                <span class="text-slate-500 dark:text-slate-400">${Math.round(totalPct)}%</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const sortedGoals = [...activeGoals].sort((a, b) => {
+        const aDone = (Number(a.currentAmount) || 0) >= (Number(a.targetAmount) || 1);
+        const bDone = (Number(b.currentAmount) || 0) >= (Number(b.targetAmount) || 1);
+        if (aDone !== bDone) return aDone ? 1 : -1;
+        const aPct = a.targetAmount > 0 ? a.currentAmount / a.targetAmount : 0;
+        const bPct = b.targetAmount > 0 ? b.currentAmount / b.targetAmount : 0;
+        return bPct - aPct;
+      });
+
+      container.innerHTML = sortedGoals.map(g => {
+        const cur = Number(g.currentAmount) || 0;
+        const target = Number(g.targetAmount) || 0;
+        const remaining = Math.max(0, target - cur);
+        const rawPct = target > 0 ? (cur / target) * 100 : 0;
+        const pct = Math.min(100, rawPct);
+        const isDone = rawPct >= 100;
+
+        let paceHint = '';
+        if (!isDone && g.targetDate) {
+          const key = parseLocalDateKey(g.targetDate);
+          if (key) {
+            const diffDays = Math.round((new Date(`${key}T00:00:00`) - today) / 86400000);
+            if (diffDays < 0) {
+              paceHint = `<span class="text-[10px] font-bold text-rose-600 dark:text-rose-400">Lewat tenggat</span>`;
+            } else if (diffDays >= 45) {
+              const perMonth = Math.ceil(remaining / (diffDays / 30));
+              paceHint = `<span class="text-[11px] font-semibold text-slate-400 tabular-nums">~${formatCompactIDR(perMonth) || '0'}/bln</span>`;
+            } else {
+              const perDay = Math.ceil(remaining / Math.max(1, diffDays));
+              paceHint = `<span class="text-[11px] font-semibold text-slate-400 tabular-nums">~${formatCompactIDR(perDay) || '0'}/hari</span>`;
+            }
+          }
+        }
 
         return `
-          <div class="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 flex flex-col justify-between space-y-3.5">
+          <div class="p-4 rounded-2xl border ${isDone ? 'border-emerald-200/90 dark:border-emerald-900/60' : 'border-slate-200/90 dark:border-slate-800'} bg-white dark:bg-slate-900 shadow-xs flex flex-col justify-between space-y-3.5 transition-colors">
             <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-10 h-10 rounded-xl ${isDone ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border-emerald-200/80 dark:border-emerald-800' : 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border-indigo-200/80 dark:border-indigo-800'} border flex items-center justify-center shrink-0">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-10 h-10 rounded-2xl ${isDone ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border-emerald-200/80 dark:border-emerald-800' : 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border-indigo-200/80 dark:border-indigo-800'} border flex items-center justify-center shrink-0">
                   ${isDone
                     ? `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
                     : `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>`
@@ -7161,23 +7689,29 @@
                   <p class="text-[11px] text-slate-400">Target: ${g.targetDate ? formatDate(g.targetDate) : 'Bebas'}</p>
                 </div>
               </div>
-              <button onclick="deleteGoal('${g.id}')" title="Hapus Target" class="w-7 h-7 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center justify-center transition-colors shrink-0">
+              <button type="button" onclick="deleteGoal('${g.id}')" title="Hapus Target" aria-label="Hapus Target" class="w-7 h-7 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center justify-center transition-colors shrink-0">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
               </button>
             </div>
 
-            <div>
-              <div class="flex justify-between items-baseline text-xs mb-1.5 font-semibold tabular-nums">
-                <span class="text-indigo-600 dark:text-indigo-400 font-bold">${formatIDR(g.currentAmount)}</span>
-                <span class="text-slate-500 dark:text-slate-400 text-[11px]">${formatIDR(g.targetAmount)} (${pct.toFixed(0)}%)</span>
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-baseline text-xs font-semibold tabular-nums">
+                <span class="${isDone ? 'text-emerald-600 dark:text-emerald-400' : 'text-indigo-600 dark:text-indigo-400'} font-extrabold">${formatIDR(cur)}</span>
+                <span class="text-slate-500 dark:text-slate-400 text-[11px]">${formatIDR(target)} (${Math.round(rawPct)}%)</span>
               </div>
-              <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-                <div class="${isDone ? 'bg-emerald-500' : 'bg-indigo-600'} h-full rounded-full transition-colors duration-500" style="width: ${pct}%"></div>
+              <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="${isDone ? 'bg-emerald-500' : 'bg-indigo-600'} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-medium tabular-nums ${isDone ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-slate-500 dark:text-slate-400'}">
+                  ${isDone ? 'Target Tercapai!' : `Kurang: ${formatIDR(remaining)}`}
+                </span>
+                ${paceHint}
               </div>
             </div>
 
-            <button onclick="openDepositModal('${g.id}')" class="w-full py-2.5 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 font-bold rounded-xl text-xs transition-colors flex items-center justify-center gap-1 active:scale-95">
-              <span>+ Tambah Tabungan</span>
+            <button type="button" onclick="openDepositModal('${g.id}')" class="w-full py-2.5 ${isDone ? 'bg-emerald-50 dark:bg-emerald-500/15 hover:bg-emerald-100 dark:hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30' : 'bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300'} font-bold rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5 active:scale-95">
+              <span>${isDone ? '✓ Target Tercapai • Tambah Dana' : '+ Tambah Tabungan'}</span>
             </button>
           </div>
         `;
@@ -7200,11 +7734,12 @@
 
     function renderCustomLists() {
       sanitizeWallets();
+      const balances = calculateRealBalances();
       const wList = document.getElementById('custom-wallet-list');
       wList.innerHTML = customWallets
         .filter(w => typeof w === 'string' && w && w !== '[object Object]' && !w.includes('[object Object]'))
         .map(w => {
-        const start = startingBalances[w] || 0;
+        const realBal = (balances[w] && typeof balances[w].current === 'number') ? balances[w].current : 0;
         const visual = getWalletVisual(w);
         return `
           <div class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
@@ -7213,7 +7748,7 @@
               <span class="font-bold truncate">${w}</span>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <span class="text-slate-400">Awal: ${formatIDR(start)}</span>
+              <span class="text-slate-500 dark:text-slate-400 tabular-nums font-medium">${formatIDR(realBal)}</span>
               <button onclick="removeWallet('${w}')" class="text-rose-500 hover:text-rose-700 text-xs font-bold">Hapus</button>
             </div>
           </div>
@@ -7223,14 +7758,14 @@
       const expList = document.getElementById('custom-expense-category-list');
       expList.innerHTML = customCategories.expense.map(c => `
         <span class="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900">
-          ${c} <button type="button" onclick="removeCategory('expense', '${c}')" class="ml-1 w-4 h-4 rounded-full bg-rose-500 hover:bg-rose-600 text-white inline-flex items-center justify-center text-[10px] font-bold leading-none transition-colors">&times;</button>
+          ${c} <button type="button" onclick="removeCategory('expense', '${c}')" class="ml-0.5 p-0.5 text-slate-400 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 inline-flex items-center justify-center rounded transition-colors" aria-label="Hapus kategori"><svg class="w-3 h-3 block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </span>
       `).join('');
 
       const incList = document.getElementById('custom-income-category-list');
       incList.innerHTML = customCategories.income.map(c => `
         <span class="inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900">
-          ${c} <button type="button" onclick="removeCategory('income', '${c}')" class="ml-1 w-4 h-4 rounded-full bg-rose-500 hover:bg-rose-600 text-white inline-flex items-center justify-center text-[10px] font-bold leading-none transition-colors">&times;</button>
+          ${c} <button type="button" onclick="removeCategory('income', '${c}')" class="ml-0.5 p-0.5 text-slate-400 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 inline-flex items-center justify-center rounded transition-colors" aria-label="Hapus kategori"><svg class="w-3 h-3 block" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </span>
       `).join('');
     }
@@ -7433,6 +7968,265 @@ _Dihitung otomatis via FinTrack Pro_`;
       return transactions.filter(t => getYearMonthKey(t.date) === currentPeriodFilter);
     }
 
+    // ---------- EKSPOR LAPORAN PDF BULANAN ----------
+    function escapePdfHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getAvailableReportMonths() {
+      const set = new Set();
+      const now = new Date();
+      const curKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      set.add(curKey);
+      transactions.forEach(t => {
+        if (t && !t.deletedAt) {
+          const k = getYearMonthKey(t.date);
+          if (k && /^\d{4}-\d{2}$/.test(k)) set.add(k);
+        }
+      });
+      return Array.from(set).sort((a, b) => b.localeCompare(a));
+    }
+
+    function openMonthlyPdfModal() {
+      const modal = document.getElementById('modal-export-monthly-pdf');
+      const sel = document.getElementById('pdf-export-month-select');
+      if (!modal || !sel) return;
+
+      const months = getAvailableReportMonths();
+      const defaultKey = (currentPeriodFilter && currentPeriodFilter !== 'all' && months.includes(currentPeriodFilter))
+        ? currentPeriodFilter
+        : months[0];
+
+      sel.innerHTML = months.map(k => `<option value="${k}" ${k === defaultKey ? 'selected' : ''}>${formatMonthYearLabel(k)}</option>`).join('');
+      updateMonthlyPdfPreview();
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeMonthlyPdfModal() {
+      const modal = document.getElementById('modal-export-monthly-pdf');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateMonthlyPdfPreview() {
+      const sel = document.getElementById('pdf-export-month-select');
+      if (!sel) return;
+      const monthKey = sel.value;
+      const rows = transactions.filter(t => !t.deletedAt && getYearMonthKey(t.date) === monthKey);
+      const inc = rows.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+      const exp = rows.filter(t => t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+      const net = inc - exp;
+
+      const incEl = document.getElementById('pdf-prev-inc');
+      const expEl = document.getElementById('pdf-prev-exp');
+      const netEl = document.getElementById('pdf-prev-net');
+      const cntEl = document.getElementById('pdf-prev-count');
+      if (incEl) incEl.textContent = formatIDR(inc);
+      if (expEl) expEl.textContent = formatIDR(exp);
+      if (netEl) {
+        netEl.textContent = (net < 0 ? '-' : '') + formatIDR(Math.abs(net));
+        netEl.className = `font-extrabold tabular-nums ${net >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
+      }
+      if (cntEl) cntEl.textContent = `${rows.length} Catatan`;
+    }
+
+    function generateMonthlyPdfReport() {
+      const sel = document.getElementById('pdf-export-month-select');
+      const root = document.getElementById('print-report-root');
+      if (!sel || !root) return;
+
+      const monthKey = sel.value;
+      const monthLabel = formatMonthYearLabel(monthKey);
+      const printedAt = new Date().toLocaleDateString('id-ID', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+
+      const monthTx = transactions
+        .filter(t => !t.deletedAt && getYearMonthKey(t.date) === monthKey)
+        .sort((a, b) => (parseLocalDateKey(a.date) || '').localeCompare(parseLocalDateKey(b.date) || ''));
+
+      const inc = monthTx.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+      const exp = monthTx.filter(t => t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+      const net = inc - exp;
+      const savingsRate = inc > 0 ? Math.round((net / inc) * 100) : null;
+      const statusText = monthTx.length === 0 ? 'Belum Ada Data' : (net >= 0 ? (savingsRate !== null ? `Surplus (${savingsRate}%)` : 'Surplus') : 'Defisit');
+      const statusColor = monthTx.length === 0 ? '#64748b' : (net >= 0 ? '#059669' : '#e11d48');
+      const accentHex = (typeof DisplaySettings !== 'undefined' && DisplaySettings.accentColors[DisplaySettings.state.accent]) || '#4f46e5';
+
+      // Kategori Pengeluaran
+      const catMap = {};
+      monthTx.filter(t => t.type === 'expense').forEach(t => {
+        const k = t.category || 'Lainnya';
+        catMap[k] = (catMap[k] || 0) + (Number(t.amount) || 0);
+      });
+      const catRows = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+
+      // Saldo Riil Dompet
+      const walletBalances = calculateRealBalances();
+      const visibleWallets = customWallets.filter(w => typeof w === 'string' && w && !w.includes('[object Object]'));
+      let grandTotalWallets = 0;
+      const walletRowsHtml = visibleWallets.map(w => {
+        const bal = (walletBalances[w] && typeof walletBalances[w].current === 'number') ? walletBalances[w].current : 0;
+        grandTotalWallets += bal;
+        return `
+          <tr>
+            <td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;font-weight:600;color:#0f172a;">${escapePdfHtml(w)}</td>
+            <td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:${bal < 0 ? '#e11d48' : '#0f172a'};">${formatIDR(bal)}</td>
+          </tr>`;
+      }).join('');
+
+      const catRowsHtml = catRows.length > 0
+        ? catRows.map(([name, amt]) => {
+            const pct = exp > 0 ? ((amt / exp) * 100).toFixed(1) : '0.0';
+            return `
+              <tr>
+                <td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;color:#1e293b;font-weight:600;">${escapePdfHtml(name)}</td>
+                <td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;width:34%;">
+                  <div style="background:#f1f5f9;border-radius:999px;height:7px;overflow:hidden;">
+                    <div style="background:${accentHex};height:100%;width:${Math.min(100, Number(pct))}%;border-radius:999px;"></div>
+                  </div>
+                </td>
+                <td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;text-align:right;color:#475569;font-variant-numeric:tabular-nums;">${pct}%</td>
+                <td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700;color:#0f172a;font-variant-numeric:tabular-nums;">${formatIDR(amt)}</td>
+              </tr>`;
+          }).join('')
+        : `<tr><td colspan="4" style="padding:12px;text-align:center;color:#94a3b8;font-style:italic;">Belum ada pengeluaran pada bulan ini.</td></tr>`;
+
+      const txRowsHtml = monthTx.length > 0
+        ? monthTx.map(t => {
+            const dateKey = parseLocalDateKey(t.date) || '';
+            const shortDate = dateKey ? new Date(dateKey + 'T00:00:00').toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
+            const isInc = t.type === 'income';
+            const isTrf = t.type === 'transfer';
+            const typeLabel = isInc ? 'Masuk' : (isTrf ? 'Transfer' : 'Keluar');
+            const amtColor = isInc ? '#059669' : (isTrf ? accentHex : '#e11d48');
+            const prefix = isInc ? '+' : (isTrf ? '⇄ ' : '-');
+            const walletLabel = isTrf ? `${t.walletFrom || '-'} → ${t.walletTo || '-'}` : (t.wallet || '-');
+            return `
+              <tr>
+                <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;white-space:nowrap;color:#475569;">${escapePdfHtml(shortDate)}</td>
+                <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;color:#0f172a;font-weight:600;">${escapePdfHtml(t.name || '-')}</td>
+                <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;color:#475569;">${escapePdfHtml(isTrf ? 'Transfer' : (t.category || '-'))}</td>
+                <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;color:#475569;">${escapePdfHtml(walletLabel)}</td>
+                <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:center;color:${amtColor};font-weight:700;">${typeLabel}</td>
+                <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:${amtColor};white-space:nowrap;">${prefix}${formatIDR(t.amount)}</td>
+              </tr>`;
+          }).join('')
+        : `<tr><td colspan="6" style="padding:14px;text-align:center;color:#94a3b8;font-style:italic;">Belum ada catatan transaksi pada bulan ${escapePdfHtml(monthLabel)}.</td></tr>`;
+
+      root.innerHTML = `
+        <div style="font-size:11px;line-height:1.45;color:#0f172a;">
+          <!-- Header -->
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid ${accentHex};padding-bottom:12px;margin-bottom:16px;">
+            <div>
+              <div style="font-size:18px;font-weight:800;color:${accentHex};letter-spacing:-0.02em;">FinTrack</div>
+              <div style="font-size:14px;font-weight:700;color:#0f172a;margin-top:2px;">Laporan Arus Kas Bulanan</div>
+            </div>
+            <div style="text-align:right;font-size:11px;color:#475569;">
+              <div style="font-weight:800;font-size:13px;color:#0f172a;">${escapePdfHtml(monthLabel)}</div>
+              <div>Dicetak: ${escapePdfHtml(printedAt)}</div>
+            </div>
+          </div>
+
+          <!-- Ringkasan Eksekutif -->
+          <div class="pdf-avoid-break" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px;">
+            <div style="border:1px solid #bbf7d0;background:#f0fdf4;border-radius:10px;padding:10px;">
+              <div style="font-size:10px;font-weight:700;color:#15803d;text-transform:uppercase;">Pemasukan</div>
+              <div style="font-size:14px;font-weight:800;color:#059669;margin-top:3px;font-variant-numeric:tabular-nums;">${formatIDR(inc)}</div>
+            </div>
+            <div style="border:1px solid #fecdd3;background:#fff1f2;border-radius:10px;padding:10px;">
+              <div style="font-size:10px;font-weight:700;color:#be123c;text-transform:uppercase;">Pengeluaran</div>
+              <div style="font-size:14px;font-weight:800;color:#e11d48;margin-top:3px;font-variant-numeric:tabular-nums;">${formatIDR(exp)}</div>
+            </div>
+            <div style="border:1px solid #cbd5e1;background:#f8fafc;border-radius:10px;padding:10px;">
+              <div style="font-size:10px;font-weight:700;color:#475569;text-transform:uppercase;">Arus Kas Bersih</div>
+              <div style="font-size:14px;font-weight:800;color:${statusColor};margin-top:3px;font-variant-numeric:tabular-nums;">${net < 0 ? '-' : ''}${formatIDR(Math.abs(net))}</div>
+              <div style="font-size:9px;font-weight:700;color:${statusColor};margin-top:2px;">${statusText}</div>
+            </div>
+            <div style="border:1px solid #c7d2fe;background:#eef2ff;border-radius:10px;padding:10px;">
+              <div style="font-size:10px;font-weight:700;color:#4338ca;text-transform:uppercase;">Total Transaksi</div>
+              <div style="font-size:14px;font-weight:800;color:${accentHex};margin-top:3px;font-variant-numeric:tabular-nums;">${monthTx.length} Catatan</div>
+            </div>
+          </div>
+
+          <!-- Rincian Kategori & Saldo Dompet -->
+          <div class="pdf-avoid-break" style="display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-bottom:18px;">
+            <div>
+              <h3 style="font-size:12px;font-weight:800;color:#0f172a;margin:0 0 8px 0;padding-left:8px;border-left:3px solid ${accentHex};">Distribusi Pengeluaran per Kategori</h3>
+              <table style="width:100%;border-collapse:collapse;border:1px solid #e2e8f0;font-size:10px;">
+                <thead>
+                  <tr style="background:#f8fafc;text-align:left;color:#475569;">
+                    <th style="padding:7px 10px;border-bottom:1px solid #cbd5e1;">Kategori</th>
+                    <th style="padding:7px 10px;border-bottom:1px solid #cbd5e1;">Proporsi</th>
+                    <th style="padding:7px 10px;border-bottom:1px solid #cbd5e1;text-align:right;">%</th>
+                    <th style="padding:7px 10px;border-bottom:1px solid #cbd5e1;text-align:right;">Nominal</th>
+                  </tr>
+                </thead>
+                <tbody>${catRowsHtml}</tbody>
+              </table>
+            </div>
+            <div>
+              <h3 style="font-size:12px;font-weight:800;color:#0f172a;margin:0 0 8px 0;padding-left:8px;border-left:3px solid #0d9488;">Saldo Riil Dompet Saat Ini</h3>
+              <table style="width:100%;border-collapse:collapse;border:1px solid #e2e8f0;font-size:10px;">
+                <thead>
+                  <tr style="background:#f8fafc;text-align:left;color:#475569;">
+                    <th style="padding:7px 10px;border-bottom:1px solid #cbd5e1;">Dompet</th>
+                    <th style="padding:7px 10px;border-bottom:1px solid #cbd5e1;text-align:right;">Saldo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${walletRowsHtml}
+                  <tr style="background:#f1f5f9;">
+                    <td style="padding:7px 10px;font-weight:800;color:#0f172a;">Total Saldo Riil</td>
+                    <td style="padding:7px 10px;text-align:right;font-weight:800;color:${accentHex};font-variant-numeric:tabular-nums;">${formatIDR(grandTotalWallets)}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Daftar Mutasi Lengkap -->
+          <div>
+            <h3 style="font-size:12px;font-weight:800;color:#0f172a;margin:0 0 8px 0;padding-left:8px;border-left:3px solid ${accentHex};">Daftar Mutasi Transaksi (${escapePdfHtml(monthLabel)})</h3>
+            <table style="width:100%;border-collapse:collapse;border:1px solid #e2e8f0;font-size:10px;">
+              <thead>
+                <tr style="background:#f8fafc;text-align:left;color:#475569;">
+                  <th style="padding:7px 8px;border-bottom:1px solid #cbd5e1;">Tanggal</th>
+                  <th style="padding:7px 8px;border-bottom:1px solid #cbd5e1;">Keterangan</th>
+                  <th style="padding:7px 8px;border-bottom:1px solid #cbd5e1;">Kategori</th>
+                  <th style="padding:7px 8px;border-bottom:1px solid #cbd5e1;">Dompet</th>
+                  <th style="padding:7px 8px;border-bottom:1px solid #cbd5e1;text-align:center;">Tipe</th>
+                  <th style="padding:7px 8px;border-bottom:1px solid #cbd5e1;text-align:right;">Nominal</th>
+                </tr>
+              </thead>
+              <tbody>${txRowsHtml}</tbody>
+            </table>
+          </div>
+
+          <div style="margin-top:18px;padding-top:8px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;font-size:9px;color:#94a3b8;">
+            <span>FinTrack — Manajer Keuangan Pribadi</span>
+            <span>Periode Laporan: ${escapePdfHtml(monthLabel)}</span>
+          </div>
+        </div>
+      `;
+
+      const prevTitle = document.title;
+      document.title = `FinTrack_Laporan_${monthKey}`;
+      closeMonthlyPdfModal();
+      setTimeout(() => {
+        window.print();
+        document.title = prevTitle;
+      }, 150);
+    }
+
     // ---------- RENDER RIWAYAT, RINGKASAN & CHART ----------
     function renderSummary() {
       const active = getTimeFilteredTransactions();
@@ -7446,15 +8240,17 @@ _Dihitung otomatis via FinTrack Pro_`;
       document.getElementById('label-active-period').textContent = formatMonthYearLabel(currentPeriodFilter);
 
       const statusEl = document.getElementById('saldo-status');
-      if (active.length === 0) {
-        statusEl.textContent = 'Belum ada transaksi di periode ini';
-        statusEl.className = 'text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1';
-      } else if (balance >= 0) {
-        statusEl.textContent = 'Surplus • Arus Kas Sehat';
-        statusEl.className = 'text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-1';
-      } else {
-        statusEl.textContent = 'Defisit • Pengeluaran Melebihi Masuk';
-        statusEl.className = 'text-[11px] font-semibold text-rose-600 dark:text-rose-400 mt-1';
+      if (statusEl) {
+        if (active.length === 0) {
+          statusEl.textContent = 'Belum ada data';
+          statusEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700 leading-none';
+        } else if (balance >= 0) {
+          statusEl.textContent = '▲ Surplus';
+          statusEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30 leading-none';
+        } else {
+          statusEl.textContent = '▼ Defisit';
+          statusEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-500/30 leading-none';
+        }
       }
 
       document.getElementById('transaction-count-badge').textContent = `${active.length} Catatan`;
@@ -7516,26 +8312,49 @@ _Dihitung otomatis via FinTrack Pro_`;
       }
     }
 
+    let currentTrendMonths = 3;
+
     function formatCompactIDR(val) {
-      const n = Number(val) || 0;
-      if (n >= 1000000000) return `${(n / 1000000000).toFixed(1).replace(/\.0$/, '')}M`;
-      if (n >= 1000000) return `${(n / 1000000).toFixed(1).replace(/\.0$/, '')}jt`;
+      const n = Math.abs(Number(val) || 0);
+      if (n >= 1000000000) return `${(n / 1000000000).toFixed(1).replace(/\.0$/, '').replace('.', ',')}M`;
+      if (n >= 1000000) return `${(n / 1000000).toFixed(1).replace(/\.0$/, '').replace('.', ',')}jt`;
       if (n >= 1000) return `${Math.round(n / 1000)}rb`;
       return n > 0 ? `${Math.round(n)}` : '';
+    }
+
+    function setTrendRange(months) {
+      currentTrendMonths = months === 6 ? 6 : 3;
+      const titleEl = document.getElementById('trend-chart-title');
+      if (titleEl) titleEl.textContent = `Tren Arus Kas ${currentTrendMonths} Bulan`;
+      const btn3 = document.getElementById('trend-btn-3');
+      const btn6 = document.getElementById('trend-btn-6');
+      const activeCls = 'px-2.5 py-1 rounded-md text-[10px] font-bold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs transition-colors';
+      const inactiveCls = 'px-2.5 py-1 rounded-md text-[10px] font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition-colors';
+      if (btn3) btn3.className = currentTrendMonths === 3 ? activeCls : inactiveCls;
+      if (btn6) btn6.className = currentTrendMonths === 6 ? activeCls : inactiveCls;
+      renderTrendChart();
     }
 
     function renderTrendChart() {
       const container = document.getElementById('trend-bar-chart-container');
       if (!container) return;
 
+      const count = currentTrendMonths === 6 ? 6 : 3;
+      const isCompact = count === 6;
+      const titleEl = document.getElementById('trend-chart-title');
+      if (titleEl) titleEl.textContent = `Tren Arus Kas ${count} Bulan`;
+
       const months = [];
       const now = new Date();
-      for (let i = 5; i >= 0; i--) {
+      const currentMonthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      for (let i = count - 1; i >= 0; i--) {
         const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
         months.push({
-          key: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`,
+          key,
+          isCurrent: key === currentMonthKey,
           label: d.toLocaleDateString('id-ID', { month: 'short' }),
-          fullLabel: d.toLocaleDateString('id-ID', { month: 'short', year: '2-digit' })
+          fullLabel: d.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })
         });
       }
 
@@ -7543,7 +8362,7 @@ _Dihitung otomatis via FinTrack Pro_`;
         const monthTx = transactions.filter(t => !t.deletedAt && getYearMonthKey(t.date) === m.key);
         const inc = monthTx.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
         const exp = monthTx.filter(t => t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
-        return { ...m, inc, exp };
+        return { ...m, inc, exp, net: inc - exp };
       });
 
       const maxVal = Math.max(1, ...rows.flatMap(r => [r.inc, r.exp]));
@@ -7551,31 +8370,51 @@ _Dihitung otomatis via FinTrack Pro_`;
       const totalInc = rows.reduce((s, r) => s + r.inc, 0);
       const totalExp = rows.reduce((s, r) => s + r.exp, 0);
 
+      const barW = isCompact ? 'w-3.5 sm:w-5' : 'w-6 sm:w-9';
+      const valTextCls = isCompact ? 'text-[8px]' : 'text-[10px]';
+      const gridCls = isCompact ? 'grid-cols-6 gap-1.5 sm:gap-3' : 'grid-cols-3 gap-3 sm:gap-6';
+
       const colsHtml = rows.map(r => {
-        const incPct = r.inc > 0 ? Math.max(6, Math.round((r.inc / maxVal) * 100)) : 2;
-        const expPct = r.exp > 0 ? Math.max(6, Math.round((r.exp / maxVal) * 100)) : 2;
+        const incPct = r.inc > 0 ? Math.max(8, Math.round((r.inc / maxVal) * 100)) : 2;
+        const expPct = r.exp > 0 ? Math.max(8, Math.round((r.exp / maxVal) * 100)) : 2;
         const incBarCls = r.inc > 0 ? 'bg-emerald-500 dark:bg-emerald-400' : 'bg-slate-200 dark:bg-slate-700';
         const expBarCls = r.exp > 0 ? 'bg-rose-500 dark:bg-rose-400' : 'bg-slate-200 dark:bg-slate-700';
 
+        let netHtml = `<span class="text-[9px] font-medium text-slate-300 dark:text-slate-600 tabular-nums leading-none">-</span>`;
+        if (r.inc > 0 || r.exp > 0) {
+          if (r.net > 0) {
+            netHtml = `<span class="text-[9px] sm:text-[10px] font-bold text-emerald-600 dark:text-emerald-400 tabular-nums leading-none">+${formatCompactIDR(r.net)}</span>`;
+          } else if (r.net < 0) {
+            netHtml = `<span class="text-[9px] sm:text-[10px] font-bold text-rose-600 dark:text-rose-400 tabular-nums leading-none">-${formatCompactIDR(r.net)}</span>`;
+          } else {
+            netHtml = `<span class="text-[9px] sm:text-[10px] font-bold text-slate-500 dark:text-slate-400 tabular-nums leading-none">0</span>`;
+          }
+        }
+
+        const labelCls = r.isCurrent
+          ? 'text-[10px] sm:text-[11px] font-extrabold text-indigo-600 dark:text-indigo-400 truncate'
+          : 'text-[10px] sm:text-[11px] font-bold text-slate-600 dark:text-slate-300 truncate';
+
         return `
-          <div class="flex flex-col items-center gap-1.5 min-w-0" title="${r.fullLabel} — Masuk: ${formatIDR(r.inc)} | Keluar: ${formatIDR(r.exp)}">
-            <div class="w-full h-36 flex items-end justify-center gap-1 sm:gap-1.5 px-0.5 border-b border-slate-200 dark:border-slate-800 pb-0.5">
-              <div class="flex flex-col items-center justify-end h-full w-3.5 sm:w-5">
-                ${r.inc > 0 ? `<span class="text-[8px] font-bold text-emerald-600 dark:text-emerald-400 leading-none mb-1 tabular-nums">${formatCompactIDR(r.inc)}</span>` : ''}
-                <div class="w-full rounded-t-md transition-colors duration-500 ${incBarCls}" style="height: ${r.inc > 0 ? Math.min(86, incPct) : 3}%"></div>
+          <div class="flex flex-col items-center gap-1 min-w-0" title="${r.fullLabel} — Masuk: ${formatIDR(r.inc)} | Keluar: ${formatIDR(r.exp)} | Selisih: ${r.net >= 0 ? '+' : '-'}${formatIDR(Math.abs(r.net))}">
+            <div class="w-full h-36 flex items-end justify-center ${isCompact ? 'gap-1 sm:gap-1.5' : 'gap-2 sm:gap-2.5'} px-0.5 border-b border-slate-200 dark:border-slate-800 pb-0.5">
+              <div class="flex flex-col items-center justify-end h-full ${barW}">
+                ${r.inc > 0 ? `<span class="${valTextCls} font-bold text-emerald-600 dark:text-emerald-400 leading-none mb-1 tabular-nums whitespace-nowrap">${formatCompactIDR(r.inc)}</span>` : ''}
+                <div class="w-full rounded-t-md transition-colors duration-500 ${incBarCls}" style="height: ${r.inc > 0 ? Math.min(82, incPct) : 3}%"></div>
               </div>
-              <div class="flex flex-col items-center justify-end h-full w-3.5 sm:w-5">
-                ${r.exp > 0 ? `<span class="text-[8px] font-bold text-rose-600 dark:text-rose-400 leading-none mb-1 tabular-nums">${formatCompactIDR(r.exp)}</span>` : ''}
-                <div class="w-full rounded-t-md transition-colors duration-500 ${expBarCls}" style="height: ${r.exp > 0 ? Math.min(86, expPct) : 3}%"></div>
+              <div class="flex flex-col items-center justify-end h-full ${barW}">
+                ${r.exp > 0 ? `<span class="${valTextCls} font-bold text-rose-600 dark:text-rose-400 leading-none mb-1 tabular-nums whitespace-nowrap">${formatCompactIDR(r.exp)}</span>` : ''}
+                <div class="w-full rounded-t-md transition-colors duration-500 ${expBarCls}" style="height: ${r.exp > 0 ? Math.min(82, expPct) : 3}%"></div>
               </div>
             </div>
-            <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 truncate">${r.label}</span>
+            <span class="${labelCls}">${r.label}</span>
+            ${netHtml}
           </div>
         `;
       }).join('');
 
       container.innerHTML = `
-        <div class="grid grid-cols-6 gap-1.5 sm:gap-3 pt-1">
+        <div class="grid ${gridCls} pt-1">
           ${colsHtml}
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px]">
@@ -7589,7 +8428,7 @@ _Dihitung otomatis via FinTrack Pro_`;
               Keluar: <b class="tabular-nums text-rose-600 dark:text-rose-400">${formatCompactIDR(totalExp) || '0'}</b>
             </span>
           </div>
-          ${!hasAnyData ? `<span class="text-[10px] text-slate-400 italic">Belum ada data 6 bulan terakhir</span>` : ''}
+          ${!hasAnyData ? `<span class="text-[10px] text-slate-400 italic">Belum ada data ${count} bulan terakhir</span>` : ''}
         </div>
       `;
     }
@@ -7682,12 +8521,16 @@ _Dihitung otomatis via FinTrack Pro_`;
       });
 
       container.innerHTML = groups.map(group => {
-        const subtotals = [];
-        if (group.income > 0) {
-          subtotals.push(`<span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">+${formatIDR(group.income)}</span>`);
-        }
-        if (group.expense > 0) {
-          subtotals.push(`<span class="text-[10px] font-bold text-rose-600 dark:text-rose-400 tabular-nums">-${formatIDR(group.expense)}</span>`);
+        let netHtml = '';
+        if (group.income > 0 || group.expense > 0) {
+          const net = group.income - group.expense;
+          if (net > 0) {
+            netHtml = `<span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">+${formatCompactIDR(net)}</span>`;
+          } else if (net < 0) {
+            netHtml = `<span class="text-[11px] font-bold text-rose-600 dark:text-rose-400 tabular-nums">-${formatCompactIDR(net)}</span>`;
+          } else {
+            netHtml = `<span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 tabular-nums">0</span>`;
+          }
         }
 
         const rowsHtml = group.items.map(t => {
@@ -7742,8 +8585,8 @@ _Dihitung otomatis via FinTrack Pro_`;
           <div class="py-1">
             <div class="sticky top-0 z-[1] flex items-center justify-between gap-2 px-2.5 py-1.5 mb-0.5 rounded-lg bg-slate-50/95 dark:bg-slate-800/70 border-b border-slate-100 dark:border-slate-800">
               <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300 truncate">${formatDateGroupLabel(group.dateKey)}</span>
-              <div class="flex items-center gap-2 shrink-0">
-                ${subtotals.join('<span class="text-slate-300 dark:text-slate-600 text-[10px]">•</span>')}
+              <div class="flex items-center shrink-0">
+                ${netHtml}
               </div>
             </div>
             <div class="divide-y divide-slate-100/80 dark:divide-slate-800/60">
